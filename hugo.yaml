@@ -67,6 +67,10 @@ params:
     # manual it renders as a static link; set per AGENTS.md nav-shape target
     # so N manuals get the dropdown later.
     sidebar_root_menu: true
+    # Docs root for oink: llms.txt Documentation index, navbar quick link,
+    # sidebar-root fallback, and the chat llmsFull bundle path. Must match
+    # the content/ tree (Shell default 'field-manual' matches nothing here).
+    docs_section: hello-world
   # Display options: the page-top selector (td-variant-selector.html, from
   # the shell module) persists these in localStorage and filters content
   # blocks tagged with the variant shortcode. These live HERE, not in the

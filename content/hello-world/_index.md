@@ -5,6 +5,7 @@ weight: 10
 icon: fa-solid fa-seedling
 sidebar_root_for: self
 no_list: true
+outputs: [HTML, RSS, print, markdown, LLMSFULL]
 cascade:
   type: docs
   footer_style: slim
