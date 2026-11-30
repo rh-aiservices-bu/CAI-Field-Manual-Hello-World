@@ -46,8 +46,7 @@ This repo ships the blank skeleton. The full template defines six bundles (editi
   markdown*, *Open in Claude / ChatGPT*, *Open Gemini*.
 - **Command palette** (the navbar search box or `/`): type `agent` and
   choose **"Feed it to my AI Agent"** — it opens a copy-ready prompt for
-  Claude Code or Codex: the agent clones the repo, reads the README and
-  the code, reports what the manual can do, and asks what to do next.
+  Claude Code or Codex: the agent clones the repo, reads the manual's markdown directly (no Hugo install or dev server needed), reports what it covers, and asks what to do next.
 - Whole site as [`llms.txt`](https://rh-aiservices-bu.github.io/CAI-Field-Manual-Hello-World/llms.txt).
 - The markdown, `llms.txt`, and print outputs carry every display option
   labeled (`Axis: Option`) and every customize token as its shipped
