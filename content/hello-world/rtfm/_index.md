@@ -5,10 +5,19 @@ weight: 70
 icon: fa-solid fa-book-open
 ---
 
-![The old RTFM, Read The Fine Manual, struck out. The new RTFM: Run The Field Manual. You don't read it, you run it. Not the lab, the field.](rtfm-slide.svg)
+{{< slide >}}
+## RTFM {.slide-title}
 
-<details>
-<summary>Speaker notes (open if I forget what to say)</summary>
+~~Read The Fine Manual~~
+
+## Run The Field Manual
+
+You don't just read it. You and your agent run it .
+
+Not just for the lab. Also from and for the field.
+{{< /slide >}}
+
+{{% speaker-notes summary="Speaker notes (open if I forget what to say)" %}}
 
 Something changed in the way we write technical information. And in the way we consume it.
 
@@ -22,4 +31,4 @@ Written for two audiences at once: the human who skims it, and the agent who run
 
 And this talk has no slides. What you're looking at is a page in the manual. It's interactive, the link stays up after the talk, you get to drive it yourselves.
 
-</details>
+{{% /speaker-notes %}}

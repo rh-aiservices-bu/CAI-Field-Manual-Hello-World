@@ -5,10 +5,21 @@ weight: 40
 icon: fa-solid fa-bullhorn
 ---
 
-![Call to action: adopt it and build yours, use ours, share it back. Pull requests welcome: your findings, your methods, from the field.](rtfm-slide-cta.svg)
+{{< slide >}}
+## Adopt it. Build yours. {.slide-title}
 
-<details>
-<summary>Speaker notes (open if I forget what to say)</summary>
+## Use ours.
+
+## Share it back.
+
+---
+
+Pull requests welcome: your findings, your methods, from the field.
+
+So the community grows, and nobody falls in the same trap twice.
+{{< /slide >}}
+
+{{% speaker-notes summary="Speaker notes (open if I forget what to say)" %}}
 
 So, the last section, the call to action. Three things.
 
@@ -20,7 +31,7 @@ Third: share back. Pull requests. Your findings, and your methods, from your imp
 
 And this way, as a community, we grow in our skill set, we grow in our knowledge. And we avoid falling into the same traps multiple times, in multiple locations.
 
-</details>
+{{% /speaker-notes %}}
 
 ## Where to go next
 

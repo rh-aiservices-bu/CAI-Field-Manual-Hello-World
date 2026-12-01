@@ -5,10 +5,19 @@ weight: 10
 icon: fa-solid fa-layer-group
 ---
 
-![Documentation stops. The field manual picks up. Not a replacement. A continuation. Examples from the people who ran it in the field.](rtfm-slide-2-continuation.svg)
+{{< slide >}}
+## Documentation stops. {.slide-title}
 
-<details>
-<summary>Speaker notes (open if I forget what to say)</summary>
+## The field manual picks up.
+
+Not a replacement. A continuation.
+
+---
+
+Examples from the people who ran it in the field.
+{{< /slide >}}
+
+{{% speaker-notes summary="Speaker notes (open if I forget what to say)" %}}
 
 So the second thing: this is not a replacement for documentation.
 
@@ -20,7 +29,7 @@ The official documentation tells you what the product does. The field manual tel
 
 That's why it's written by the people doing the field work, and why it keeps growing after the documentation is finished.
 
-</details>
+{{% /speaker-notes %}}
 
 ## Is the field manual a replacement for documentation?
 
