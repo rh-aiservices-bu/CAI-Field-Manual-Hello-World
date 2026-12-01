@@ -18,4 +18,4 @@ Every choice on this form is saved in your browser and reused on every page, so 
 
 ## Resetting
 
-Clear this site's storage to return to the shipped defaults, or just set each control above again. The defaults ship on purpose: they are example values (guest, `.ocp.abcd.sandbox1234.opentlc.com`, Show all, 3.6), not real ones, so commands still read correctly before you set anything.
+Clear this site's storage to return to the shipped defaults, or just set each control above again. The defaults ship on purpose: they are example values (a-customer, `.ocp.abcd.sandbox1234.opentlc.com`, Show all, 3.6), not real ones, so commands still read correctly before you set anything.

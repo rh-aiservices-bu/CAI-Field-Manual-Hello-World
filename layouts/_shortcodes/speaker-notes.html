@@ -1,0 +1,25 @@
+{{- /* Speaker notes: indented disclosure, one source for the indent style.
+     Usage: {{% speaker-notes %}}MD{{% /speaker-notes %}} or
+            {{% speaker-notes summary="Title" %}}MD{{% /speaker-notes %}}.
+     Percent form so .Inner is Markdown-rendered (like slide.html).
+     HTML: <details> with left indent/border; markdown/print: labeled block. */ -}}
+{{- $summary := "Speaker notes" -}}
+{{- if .IsNamedParams -}}
+  {{- with .Get "summary" }}{{ $summary = . }}{{ end -}}
+  {{- with .Get "title" }}{{ $summary = . }}{{ end -}}
+{{- else -}}
+  {{- with .Get 0 }}{{ $summary = . }}{{ end -}}
+{{- end -}}
+{{- $format := lower (.Page.Store.Get "tdOutputFormat" | default "html") -}}
+{{- if eq $format "markdown" -}}
+**{{ $summary }}:**
+
+{{ .InnerDeindent }}
+{{- else -}}
+<details style="margin-left:1.25rem;padding-left:1rem;border-left:3px solid var(--bs-border-color)">
+<summary>{{ $summary }}</summary>
+
+{{ .Inner }}
+
+</details>
+{{- end -}}

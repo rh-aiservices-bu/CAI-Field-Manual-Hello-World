@@ -30,11 +30,11 @@ This repo ships the blank skeleton. The full template defines six bundles (editi
   ops mode: GitOps / Manual / Scripted — each with *Show all*) filters
   content; the selected pill is clearly highlighted, and a status line
   beneath the pills restates the current view as a sentence, e.g. *Showing
-  RHAIE 3.6, GitOps steps — reading as guest on
+  RHAIE 3.6, GitOps steps — reading as a-customer on
   api.ocp.abcd.sandbox1234.opentlc.com*; the choice persists in
   `localStorage` across pages, visits, and tabs.
 - The **Customize this!** page (bottom of the manual nav) sets every choice
-  in one place: RHAIE version, ops mode, your name (default `guest`), and
+  in one place: RHAIE version, ops mode, your name (default `a-customer`), and
   your cluster (default `.ocp.abcd.sandbox1234.opentlc.com`). The name and
   cluster substitute into every `customize` token across the manuals.
 - Search with `/` or the navbar search box (`offline_search`).
