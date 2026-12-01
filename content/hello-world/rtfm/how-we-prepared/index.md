@@ -9,25 +9,27 @@ This section follows the manual's own conventions. The example below shows one o
 
 ## Are you ready to build?
 
-Run this once before you edit anything. It checks that Hugo is installed, is the extended build, and meets the minimum version (≥ 0.168.0):
+Run this once before you edit anything. It checks that Hugo Extended (≥ 0.168.0) and Go (≥ 1.27) are installed and meet the minimum versions — the same prerequisites listed in [Editing]({{< relref "/hello-world/editing" >}}):
 
 ```sh
-command -v hugo >/dev/null 2>&1 || { echo "❌ Hugo is not installed — https://gohugo.io/installation/"; exit 1; } \
-  && ver="$(hugo version 2>&1 | sed -n 's/.*v\([0-9.]*\).*/\1/p')" \
-  && hugo version 2>&1 | grep -q extended || { echo "❌ Hugo $ver found, but Extended is required (need Sass)."; exit 1; } \
-  && { [ "$(printf '%s\n%s\n' "0.168.0" "$ver" | sort -V | head -1)" = "0.168.0" ] \
-       && echo "✅ Hugo $ver (extended) — meets requirement ≥ 0.168.0." \
-       || { echo "❌ Hugo $ver is too old — need ≥ 0.168.0. Update: https://gohugo.io/installation/"; exit 1; }; }
+hugo version | grep -q extended \
+  || { echo "❌ Hugo found, but Extended is required (need Sass). Install the extended build: https://gohugo.io/installation/"; exit 1; }
+hugo version | grep -Eq 'v0\.(16[8-9]|1[7-9][0-9]|[2-9][0-9]{2,})|v[1-9]' \
+  || { echo "❌ Hugo is too old — need ≥ 0.168.0. Update: https://gohugo.io/installation/"; exit 1; }
+echo "✅ Hugo $(hugo version | sed -n 's/.*v\([0-9.]*\).*/\1/p') (extended) — meets requirement ≥ 0.168.0."
+go version | grep -Eq 'go1\.(2[7-9]|[3-9][0-9])' \
+  || { echo "❌ Go is missing or too old — need ≥ 1.27. Install from https://go.dev/dl/"; exit 1; }
+echo "✅ Go $(go version | sed -n 's/.*go\([0-9.]*\).*/\1/p') — meets requirement ≥ 1.27."
 ```
 
 Expected output when everything is ready:
 
 ```text
 ✅ Hugo 0.169.0 (extended) — meets requirement ≥ 0.168.0.
+✅ Go 1.27.3 — meets requirement ≥ 1.27.
 ```
 
 If you see a ❌ instead, follow the link in the message to fix it, then re-run the command until you get the ✅.
-
 ## How this change ships
 
 {{< variant mode gitops >}}
