@@ -109,9 +109,10 @@ params:
   # this!" page and that substitute into every `customize` shortcode token
   # across the manuals. Defaults are the shipped examples, not real values.
   customize:
-    - { id: user, label: Your name, default: guest }
+    - { id: user, label: Your name, default: a-customer }
     - { id: cluster, label: Cluster, default: .ocp.abcd.sandbox1234.opentlc.com }
-    - { id: speaker, label: Speaker, default: Erwan }
+    - { id: speaker1, label: Speaker 1, default: Erwan }
+    - { id: speaker2, label: Speaker 2, default: Roberto }
     - { id: event, label: Event, default: Summit }
 
 # Site header navigation. oink renders .Site.Menus.main in the navbar center

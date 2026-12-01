@@ -1,6 +1,6 @@
 ---
 title: Run The Field Manual (RTFM)
-description: "Run The Field Manual: the new RTFM. This section is the talk, one page per part."
+# description: "Run The Field Manual: the new RTFM. This section is the talk, one page per part."
 weight: 70
 icon: fa-solid fa-book-open
 ---

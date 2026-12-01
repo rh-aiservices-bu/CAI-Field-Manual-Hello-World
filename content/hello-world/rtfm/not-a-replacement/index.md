@@ -1,33 +1,36 @@
 ---
 title: Not a replacement
-description: "Documentation stops, the field manual picks up. A continuation, not a replacement."
+# description: "Documentation stops, the field manual picks up. A continuation, not a replacement."
 weight: 10
 icon: fa-solid fa-layer-group
 ---
 
 {{< slide >}}
-## Documentation stops. {.slide-title}
-
-## The field manual picks up.
+## Field Manual != Documentation
 
 Not a replacement. A continuation.
 
 ---
 
-Examples from the people who ran it in the field.
+Examples and practices from the people who do this in the field.
 {{< /slide >}}
 
 {{% speaker-notes summary="Speaker notes" %}}
 
-So the second thing: this is not a replacement for documentation.
+**Action** Have ChatGPT read the field manual (Hello World) and ask the question:
+```text
+Do Field Manual replace Red Hat Documentation?
+```
 
-It picks up where documentation stops. And it continues with examples from people who have implemented those kinds of solutions in the field.
+Field manuals do not replace or supersede the official Red Hat documenation. They will lean on it and refer to it as often as possible.
+
+They picks up where documentation stops. And it continues with examples from people who have implemented those kinds of solutions in the field.
 
 Not a replacement for documentation. A continuation of documentation.
 
-The official documentation tells you what the product does. The field manual tells you what happened when people like you actually ran it. The patterns that worked, the ones that didn't, and what they did about it.
+The official documentation tells you what the product does. The field manual tells you what happened when people like you actually deployed, configured and used it in the field. The patterns that worked, the ones that didn't, and what they did about it.
 
-That's why it's written by the people doing the field work, and why it keeps growing after the documentation is finished.
+That's why it's written by the people doing the field work, as well as their AI agents, and why it keeps growing even after the documentation is finished.
 
 {{% /speaker-notes %}}
 
