@@ -111,6 +111,8 @@ params:
   customize:
     - { id: user, label: Your name, default: guest }
     - { id: cluster, label: Cluster, default: .ocp.abcd.sandbox1234.opentlc.com }
+    - { id: speaker, label: Speaker, default: Erwan }
+    - { id: event, label: Event, default: Summit }
 
 # Site header navigation. oink renders .Site.Menus.main in the navbar center
 # zone. With a single hello-world manual the landing cards are the primary
