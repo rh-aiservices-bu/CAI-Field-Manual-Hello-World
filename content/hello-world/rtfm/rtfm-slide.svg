@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">RTFM: Read The Fine Manual becomes Run The Field Manual</title>
+  <desc id="desc">The old meaning, Read The Fine Manual, struck through. The new meaning, Run The Field Manual. You don't read it, you run it. Not the lab, the field.</desc>
+  <!-- Theme-safe: text uses currentColor on a transparent background, so it adapts to light and dark mode. The only fixed color is the red strike. -->
+  <g font-family="'Red Hat Display','Red Hat Text',Helvetica,Arial,sans-serif" text-anchor="middle" fill="currentColor">
+    <text x="600" y="200" font-size="190" font-weight="800" letter-spacing="6">RTFM</text>
+
+    <!-- old meaning, struck -->
+    <text x="600" y="330" font-size="58" opacity="0.55">Read The Fine Manual</text>
+    <line x1="290" y1="312" x2="910" y2="312" stroke="#EE0000" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- new meaning -->
+    <text x="600" y="470" font-size="92" font-weight="800">Run The Field Manual</text>
+
+    <!-- the two changes, short -->
+    <text x="600" y="590" font-size="46" opacity="0.85">You don't read it. You run it.</text>
+    <text x="600" y="650" font-size="46" opacity="0.85">Not the lab. The field.</text>
+  </g>
+</svg>
