@@ -1,7 +1,7 @@
 ---
 title: Call to action
 description: "Adopt the pattern, use our field manuals, and share back by pull request."
-weight: 40
+weight: 60
 icon: fa-solid fa-bullhorn
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Ask the agent
 description: "Grounding for the talk's co-presenter agent: what this section is, what to walk away with, and how to answer."
-weight: 50
+weight: 30
 icon: fa-solid fa-robot
 ---
 
