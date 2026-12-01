@@ -17,7 +17,7 @@ Not a replacement. A continuation.
 Examples from the people who ran it in the field.
 {{< /slide >}}
 
-{{% speaker-notes summary="Speaker notes (open if I forget what to say)" %}}
+{{% speaker-notes summary="Speaker notes" %}}
 
 So the second thing: this is not a replacement for documentation.
 

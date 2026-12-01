@@ -17,7 +17,7 @@ You don't just read it. You and your agent run it .
 Not just for the lab. Also from and for the field.
 {{< /slide >}}
 
-{{% speaker-notes summary="Speaker notes (open if I forget what to say)" %}}
+{{% speaker-notes summary="Speaker notes" %}}
 
 Something changed in the way we write technical information. And in the way we consume it.
 

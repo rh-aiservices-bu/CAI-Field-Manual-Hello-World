@@ -19,7 +19,7 @@ Pull requests welcome: your findings, your methods, from the field.
 So the community grows, and nobody falls in the same trap twice.
 {{< /slide >}}
 
-{{% speaker-notes summary="Speaker notes (open if I forget what to say)" %}}
+{{% speaker-notes summary="Speaker notes" %}}
 
 So, the last section, the call to action. Three things.
 
