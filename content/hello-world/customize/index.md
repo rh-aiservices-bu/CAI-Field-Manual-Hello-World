@@ -15,6 +15,9 @@ Every choice on this form is saved in your browser and reused on every page, so 
 - **Ops Mode**: filters procedure blocks, since the GitOps, Manual, and Scripted variants of a step differ; *Show all* keeps every mode visible.
 - **Your name**: substitutes into login commands, e.g. `oc login --username={{< customize user >}} …`
 - **Cluster**: substitutes into every cluster-scoped command, e.g. `oc login --server=api{{< customize cluster >}} …`
+- **Speaker 1**: presentation placeholder used on the talk slides, e.g. `{{< customize speaker1 >}}` (default `Erwan`).
+- **Speaker 2**: same — second presenter name for the talk slides, e.g. `{{< customize speaker2 >}}` (default `Roberto`).
+- **Event**: event name for the talk slides, e.g. `{{< customize event >}}` (default `Summit`).
 
 ## Resetting
 

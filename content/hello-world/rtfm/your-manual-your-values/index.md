@@ -29,11 +29,6 @@ Welcome to {{< customize event >}}
 
 {{< /slide >}}
 
-
-
-
-
-No environment variables. Nothing to export, nothing to source. You fill in two fields in the app, and the page renders around them.
-
+No environment variables. Nothing to export, nothing to source. You fill in the form and the page renders around your values.
 
 Set them once. Every token on the page updates, no reload. And when your agent reads this page as markdown, it gets the shipped values, concrete, ready to run.

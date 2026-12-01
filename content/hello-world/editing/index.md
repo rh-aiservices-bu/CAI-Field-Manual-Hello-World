@@ -158,7 +158,7 @@ CAI-Field-Manual-Hello-World/
 | Path | What it controls |
 |---|---|
 | `hugo.yaml` `params.variants` | Display-option axes (`version` `3.4/3.5/3.6` + `mode` `gitops/manual/scripted`); option IDs here must match every `{{</* variant ... */>}}` in content |
-| `hugo.yaml` `params.customize` | Customize tokens (`user`, `cluster`); IDs here must match every `{{</* customize ... */>}}` |
+| `hugo.yaml` `params.customize` | Customize tokens (`user`, `cluster`, `speaker1`, `speaker2`, `event`); IDs here must match every `{{</* customize ... */>}}` |
 | `hugo.yaml` `module.imports` | Pinned `CAI-Field-Manual-Shell` commit (`version: <hash>`) + transitive `oink v1.4.0` theme |
 | `hugo.yaml` `params.ui` | Look-and-feel defaults; unset keys come from the Shell module via deep-merge |
 

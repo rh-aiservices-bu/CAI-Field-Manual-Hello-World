@@ -12,6 +12,8 @@ This section follows the manual's own conventions. The example below shows one o
 Run this once before you edit anything. It checks that Hugo Extended (≥ 0.168.0) and Go (≥ 1.27) are installed and meet the minimum versions — the same prerequisites listed in [Editing]({{< relref "/hello-world/editing" >}}):
 
 ```sh
+command -v hugo >/dev/null \
+  || { echo "❌ Hugo not found — install Hugo Extended ≥ 0.168.0: https://gohugo.io/installation/"; exit 1; }
 hugo version | grep -q extended \
   || { echo "❌ Hugo found, but Extended is required (need Sass). Install the extended build: https://gohugo.io/installation/"; exit 1; }
 hugo version | grep -Eq 'v0\.(16[8-9]|1[7-9][0-9]|[2-9][0-9]{2,})|v[1-9]' \

@@ -33,10 +33,7 @@ This repo ships the blank skeleton. The full template defines six bundles (editi
   RHAIE 3.6, GitOps steps — reading as a-customer on
   api.ocp.abcd.sandbox1234.opentlc.com*; the choice persists in
   `localStorage` across pages, visits, and tabs.
-- The **Customize this!** page (bottom of the manual nav) sets every choice
-  in one place: RHAIE version, ops mode, your name (default `a-customer`), and
-  your cluster (default `.ocp.abcd.sandbox1234.opentlc.com`). The name and
-  cluster substitute into every `customize` token across the manuals.
+- The **Customize this!** page (bottom of the manual nav) sets every choice in one place: RHAIE version, ops mode, your name (default `a-customer`), your cluster (default `.ocp.abcd.sandbox1234.opentlc.com`), and the talk's speaker/event names (defaults `Erwan`/`Roberto`/`Summit`). Each name, host, and label substitutes into every `customize` token across the manuals.
 - Search with `/` or the navbar search box (`offline_search`).
 - Each section also renders a print bundle for offline/print reading.
 
@@ -62,7 +59,7 @@ This repo ships the blank skeleton. The full template defines six bundles (editi
 
 Where things live:
 
-- `hugo.yaml` — site config: title, baseURL, languages, markup, outputs, module imports, plus the display-option (variant) axes and customize fields (user, cluster). Chrome defaults (`logo`, `offline_search`, `copyright`, `footer_center_info`, `ui` incl. `docs_section`/`docs_sidebar_root`) live in the Shell module's `hugo.yaml` and are deep-merged; site values win on conflict.
+- `hugo.yaml` — site config: title, baseURL, languages, markup, outputs, module imports, plus the display-option (variant) axes and customize fields (user, cluster, speaker1, speaker2, event). Chrome defaults (`logo`, `offline_search`, `copyright`, `footer_center_info`, `ui` incl. `docs_section`/`docs_sidebar_root`) live in the Shell module's `hugo.yaml` and are deep-merged; site values win on conflict.
 - `content/hello-world/` — the manual: six bundles (`editing/`, `set-up/`, `operate/`, `things-that-broke/`, `customize/`, `teardown/`); shipped: `editing/`, `customize/`, `what-is-a-field-manual/`, template placeholders: `set-up/`, `operate/`, `things-that-broke/`, `teardown/`
 - `_archive/` — previous content before the hello-world reset (gitignored; not rendered)
 - Layouts, assets, and static (chrome): live in the Shell module (`CAI-Field-Manual-Shell`). See that repo's README for what it exports. To pick up shell updates: edit the Shell import's `version:` hash in `hugo.yaml` to the new commit (e.g. `git ls-remote https://github.com/rh-aiservices-bu/CAI-Field-Manual-Shell main | cut -c1-12`), then re-run the publication gate — Hugo resolves the pinned commit directly, so the build passes even if `go.mod`/`go.sum` are stale. `version:` accepts semver, branch names, or commit hashes (Hugo ≥ 0.150); a commit hash is deliberate — commit-precise, no Shell tagging. To reconcile `go.mod`/`go.sum` after a bump, run `go get github.com/rh-aiservices-bu/CAI-Field-Manual-Shell@<hash>` (don't use `hugo mod get` — it rewrites `go.mod`/`go.sum` to Shell `main`, dirtying the lockfiles; don't use `hugo mod tidy` either — it can prune the Shell entry). Verify `hugo mod graph` shows the pinned pseudo-version and still shows `github.com/pgsty/oink v1.4.0` (the pinned theme). Re-run the publication gate.
