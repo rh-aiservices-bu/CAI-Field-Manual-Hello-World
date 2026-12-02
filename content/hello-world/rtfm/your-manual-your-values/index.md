@@ -23,7 +23,7 @@ Set them once. Every token on the page updates, no reload. And when your agent r
 
 ## Your values, on screen
 
-Fill in the form above — try your name and a cluster — and this slide follows:
+Fill in the form; the slide below renders around your values. Try your name and a cluster:
 
 {{< slide >}}
 
@@ -39,12 +39,18 @@ Welcome to {{< customize event >}}
 
 {{< /slide >}}
 
-## What to say
-
-- **One source, two audiences.** The human fills in the form; the agent reads the same page as markdown and gets the shipped defaults.
-- **No reload, no keys.** Everything you type is stored in this browser; nothing leaves it.
-- **The manual is the presentation.** These three slides are ordinary {{< customize event >}} deck content — there is no separate slide deck.
-
 ## Where to go next
 
 [Ask the agent]({{< relref "/hello-world/rtfm/ask-the-agent" >}}) — the same tokens, read by something other than the audience.
+
+{{% speaker-notes summary="Speaker notes" %}}
+
+Say it like this:
+
+One source, two audiences. The human fills in the form; the agent reads the same page as markdown and gets the shipped defaults.
+
+No reload, no keys. Everything you type is stored in this browser; nothing leaves it.
+
+The manual is the presentation. These three slides are ordinary deck content — there is no separate slide deck.
+
+{{% /speaker-notes %}}

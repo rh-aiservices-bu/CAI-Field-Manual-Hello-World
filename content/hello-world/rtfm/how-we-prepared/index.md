@@ -64,10 +64,12 @@ Validated on RHAIE 3.6 tooling, but the check above is Hugo-only — same comman
 Same Hugo check on 3.4 and 3.5; the manual's build requirements haven't changed.
 {{< /variant >}}
 
-## Verified by an agent
-
-The changes in this section were written and verified by an AI agent, following AGENTS.md, this repo's rulebook for agent maintainers. The agent ran the check above and the publication gate and confirmed the build was clean before the change shipped.
-
 ## Where to go next
 
 [Call to action]({{< relref "/hello-world/rtfm/call-to-action" >}}) — three things to do with this.
+
+{{% speaker-notes summary="Speaker notes" %}}
+
+One thing the audience cares about: the changes in this section were written and verified by an AI agent, following AGENTS.md, this repo's rulebook for agent maintainers. The agent ran the check above and the publication gate and confirmed the build was clean before the change shipped.
+
+{{% /speaker-notes %}}
