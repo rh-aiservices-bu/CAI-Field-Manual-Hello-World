@@ -1,0 +1,23 @@
+{{- /* Generic disclosure: markdown-rendered content behind a <summary>.
+     Percent form so .Inner is Markdown-rendered (like speaker-notes.html).
+     HTML: <details>; markdown/print: labeled block.
+     Usage: {{% details summary="Show the check" %}}MD{{% /details %}} */ -}}
+{{- $summary := "Details" -}}
+{{- if .IsNamedParams -}}
+  {{- with .Get "summary" }}{{ $summary = . }}{{ end -}}
+{{- else -}}
+  {{- with .Get 0 }}{{ $summary = . }}{{ end -}}
+{{- end -}}
+{{- $format := lower (.Page.Store.Get "tdOutputFormat" | default "html") -}}
+{{- if eq $format "markdown" -}}
+**{{ $summary }}:**
+
+{{ .InnerDeindent }}
+{{- else -}}
+<details style="margin-left:1.25rem;padding-left:1rem;border-left:3px solid var(--bs-border-color)">
+<summary>{{ $summary }}</summary>
+
+{{ .Inner }}
+
+</details>
+{{- end -}}

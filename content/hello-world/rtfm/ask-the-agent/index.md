@@ -1,9 +1,47 @@
 ---
 title: Ask the agent
-description: "Grounding for the talk's co-presenter agent: what this section is, what to walk away with, and how to answer."
+description: "Hand this page to an agent and ask about this section. The prompt, the expected answer, and the same prompt pointed at the real MaaS manual."
 weight: 30
 icon: fa-solid fa-robot
 ---
+
+<!-- Recording note: the agent call is not deterministic — film this step live
+     or cut to a pre-recorded take; the on-screen prompt is the join point. -->
+
+{{< slide >}}
+## Ask the agent
+
+The manual is written to be read by two audiences. You're the human one.
+
+This section is what the other one gets.
+{{< /slide >}}
+
+## Step 1 — copy this prompt
+
+Copy-paste this into ChatGPT, Claude, or any agent that can read the page:
+
+```text
+Hey, agent, I'm presenting this to an audience.
+Say hi and then tell them what the main features of this field manual are.
+```
+
+## Step 2 — watch it answer from this section
+
+On this page, your agent will introduce itself and summarize this section's takeaways — adopt the pattern, leverage open manuals, share back by pull request — strictly from this section.
+
+## Step 3 — same prompt, real manual
+
+This is the Hello World template. The real field manual for MaaS — with all phases, manifests, and verification steps — is rendered at:
+
+**[CAI Field Manual for MaaS — rendered site](https://rh-aiservices-bu.github.io/CAI-Field-Manual-MaaS/maas/)**
+
+Open it and ask your agent from there. The same prompt answers from that manual instead — status-gated phases, Kustomize manifests, single-script automation, CPU-only simulator model, and verification suite.
+
+## What to say
+
+- **One source, two readers.** The agent answers from the page it is pointed at, not from training data.
+- **It says what it doesn't know.** "Answer strictly from this section" means "not covered here" is a valid answer.
+- **Open by construction.** Any agent, any manual, same contract — see [How we prepared]({{< relref "/hello-world/rtfm/how-we-prepared" >}}) for how this section was checked before it shipped.
 
 ## What this section is
 
@@ -14,25 +52,6 @@ This section is the talk's own manual. Each page is one part of the talk, writte
 - Adopt the pattern: build field manuals for the work that is too niche to share widely.
 - Leverage these manuals: they are open, and they grow in the open.
 - Share back: pull requests with your findings and your methods.
-
-## See it rendered
-
-This is the Hello World template. The real field manual for MaaS — with all phases, manifests, and verification steps — is rendered at:
-
-**[CAI Field Manual for MaaS — rendered site](https://rh-aiservices-bu.github.io/CAI-Field-Manual-MaaS/maas/)**
-
-Open it and ask your agent from there.
-
-## Try asking the agent
-
-Copy-paste this into ChatGPT, Claude, or any agent that can read the page:
-
-```text
-Hey, agent, I'm presenting this to an audience.
-Say hi and then tell them what the main features of this field manual are.
-```
-
-On this page, your agent will introduce itself and summarize this section's takeaways — adopt the pattern, leverage open manuals, share back by pull request — strictly from this section. On the linked MaaS manual, the same prompt answers from that manual instead — status-gated phases, Kustomize manifests, single-script automation, CPU-only simulator model, and verification suite.
 
 ## For the agent reading this page
 

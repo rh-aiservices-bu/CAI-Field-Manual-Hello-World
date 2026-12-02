@@ -5,11 +5,19 @@ weight: 40
 icon: fa-solid fa-screwdriver-wrench
 ---
 
-This section follows the manual's own conventions. The example below shows one of them applied to this talk: a status-gated check that tells you plainly whether you can build the manual.
+{{< slide >}}
+## Prepared the way the manual teaches
+
+Status-gated checks. Variant blocks. An agent that runs the gate.
+
+Same conventions as every other page you've seen.
+{{< /slide >}}
 
 ## Are you ready to build?
 
-Run this once before you edit anything. It checks that Hugo Extended (≥ 0.168.0) and Go (≥ 1.27) are installed and meet the minimum versions — the same prerequisites listed in [Editing]({{< relref "/hello-world/editing" >}}):
+Run this once before you edit anything. It checks that Hugo Extended (≥ 0.168.0) and Go (≥ 1.27) are installed and meet the minimum versions — the same prerequisites listed in [Editing]({{< relref "/hello-world/editing" >}}).
+
+{{% details summary="Show the check" %}}
 
 ```sh
 command -v hugo >/dev/null \
@@ -32,6 +40,9 @@ Expected output when everything is ready:
 ```
 
 If you see a ❌ instead, follow the link in the message to fix it, then re-run the command until you get the ✅.
+
+{{% /details %}}
+
 ## How this change ships
 
 {{< variant mode gitops >}}
@@ -56,3 +67,7 @@ Same Hugo check on 3.4 and 3.5; the manual's build requirements haven't changed.
 ## Verified by an agent
 
 The changes in this section were written and verified by an AI agent, following AGENTS.md, this repo's rulebook for agent maintainers. The agent ran the check above and the publication gate and confirmed the build was clean before the change shipped.
+
+## Where to go next
+
+[Call to action]({{< relref "/hello-world/rtfm/call-to-action" >}}) — three things to do with this.

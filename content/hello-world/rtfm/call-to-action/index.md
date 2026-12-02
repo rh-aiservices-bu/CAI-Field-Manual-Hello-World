@@ -35,5 +35,6 @@ And this way, as a community, we grow in our skill set, we grow in our knowledge
 
 ## Where to go next
 
-- The manual's repository: [CAI-Field-Manual-Hello-World](https://github.com/rh-aiservices-bu/CAI-Field-Manual-Hello-World). Duplicate it, retitle it, and fill it in with your own field procedures.
-- Pull requests welcome: your findings, your methods, from the field.
+- **Duplicate this manual**: [CAI-Field-Manual-Hello-World](https://github.com/rh-aiservices-bu/CAI-Field-Manual-Hello-World) — retitle it, fill it in with your own field procedures.
+- **Read the real one**: [CAI Field Manual for MaaS — rendered site](https://rh-aiservices-bu.github.io/CAI-Field-Manual-MaaS/maas/), with all phases, manifests, and verification steps.
+- **Pull requests welcome**: your findings, your methods, from the field.

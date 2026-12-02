@@ -1,0 +1,97 @@
+# Arcade walkthrough — RTFM section
+
+Recording script for the RTFM section of the Hello World field manual. One
+chapter per page, in pager order. Pace ~15 seconds per chapter, ~2 minutes total.
+
+**Setup before recording**
+
+- Shipped defaults in the Customize form (`a-customer`, `.ocp.abcd.sandbox1234.opentlc.com`, Show all, 3.6, Erwan, Roberto, Summit).
+- Browser storage cleared for the site (or use a fresh profile) so the form starts at defaults.
+- Build: `hugo --environment production` and serve `public/`, or use the dev server at `/CAI-Field-Manual-Hello-World/`.
+- Record at 1280×720 or larger; the `.td-slide` blocks are full-width centered.
+
+**Global rules**
+
+- One action per screen; let the transition finish before narrating.
+- Speaker notes are collapsed — do not open them on camera.
+- Anything outside this site (ChatGPT, GitHub) is either cut to a pre-recorded take or captioned "link in description".
+
+---
+
+## Chapter 1 — Run The Field Manual (RTFM)  · `/hello-world/rtfm/`
+
+**Screen:** title slide only.
+
+- Hotspot: none. Hold 3s.
+- Caption: "You don't read the manual. You and your agent run it."
+- Note: the "The arc, in order" list at the bottom is the roadmap — scroll to it for one second to show the six parts, then scroll back up.
+
+## Chapter 2 — Not a replacement  · `/hello-world/rtfm/not-a-replacement/`
+
+**Screen:** "Field Manual != Documentation" slide.
+
+- Hotspot: none. Hold 3s.
+- Caption: "Not a replacement for the docs. A continuation — examples from the field."
+- Optional: scroll to "Is the field manual a replacement?" and back. Skip if pace is tight.
+
+## Chapter 3 — Your manual, your values  · `/hello-world/rtfm/your-manual-your-values/`
+
+**Screen:** the Customize form (top), then the "A presentation for …" slide below it.
+
+Steps:
+
+1. Hotspot on the **Your name** field. Type a real name (e.g. `Jane`). Every token on the page updates live.
+2. Hotspot on the **Event** field. Type `KubeCon`.
+3. Scroll down to the slide; hotspot the line **A presentation for Jane**.
+   - Caption: "No reload. The page is the presentation."
+4. Hotspot **By Erwan and Roberto** → optional: edit Speaker 1/2.
+5. Hotspot **Welcome to KubeCon**.
+
+Reset the form to defaults after recording (or do this chapter in a scratch profile).
+
+## Chapter 4 — Ask the agent  · `/hello-world/rtfm/ask-the-agent/`
+
+**Screen:** "Ask the agent" slide, then the prompt block.
+
+Steps:
+
+1. Hotspot the slide. Caption: "Same page, second reader."
+2. Scroll to **Step 1 — copy this prompt**. Hotspot the copy button / code block.
+3. **This is the only non-deterministic step.** Either:
+   - cut to a pre-recorded take of the agent answering "Say hi… this field manual" strictly from the page, or
+   - caption: "Paste into any agent that can read the page — see link in description."
+4. Scroll to **Step 3 — same prompt, real manual**. Hotspot the MaaS link. Caption: "Same contract, real manual: status-gated phases, manifests, verification."
+
+## Chapter 5 — How we prepared  · `/hello-world/rtfm/how-we-prepared/`
+
+**Screen:** "Prepared the way the manual teaches" slide.
+
+Steps:
+
+1. Hotspot the slide. Caption: "Built the way the manual teaches."
+2. Scroll to **Are you ready to build?** — leave the "Show the check" disclosure **closed**. Hotspot the summary row; if you want to show it, click it open, show the ✅ expected output, click closed.
+3. Hotspot the **How this change ships** variant block. Click one Ops Mode pill (e.g. GitOps) in the page-top selector to show the other blocks filtering.
+4. Caption: "Status-gated. Variant-filtered. Verified by an agent before merge."
+
+## Chapter 6 — Call to action  · `/hello-world/rtfm/call-to-action/`
+
+**Screen:** "Adopt it. Build yours. / Use ours. / Share it back." slide, then "Where to go next".
+
+Steps:
+
+1. Hotspot the slide. Hold 3s.
+2. Scroll to **Where to go next**. Hotspot each of the three bullets in turn:
+   - Duplicate this manual (GitHub link)
+   - Read the real MaaS manual
+   - Pull requests welcome
+3. End card: repo URL + "PRs welcome".
+
+---
+
+**Pre-flight checklist (before hitting record)**
+
+- [ ] `hugo --cleanDestinationDir --gc --minify --environment production --printPathWarnings 2>&1 | grep -i warn | grep -v "css.Sass: libsass"` prints nothing
+- [ ] Pager walks forward 1 → 6 through the section without dead ends
+- [ ] Customize form edits re-render the "A presentation for …" slide with no reload
+- [ ] MaaS link and repo link both load in a fresh tab
+- [ ] Browser-storage reset so values ship at defaults
