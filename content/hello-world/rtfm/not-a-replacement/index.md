@@ -1,6 +1,6 @@
 ---
 title: Not a replacement
-# description: "Documentation stops, the field manual picks up. A continuation, not a replacement."
+description: "Documentation stops, the field manual picks up. A continuation, not a replacement."
 weight: 10
 icon: fa-solid fa-layer-group
 ---
@@ -22,9 +22,9 @@ Examples and practices from the people who do this in the field.
 Do Field Manual replace Red Hat Documentation?
 ```
 
-Field manuals do not replace or supersede the official Red Hat documenation. They will lean on it and refer to it as often as possible.
+Field manuals do not replace or supersede the official Red Hat documentation. They lean on it and refer to it as often as possible.
 
-They picks up where documentation stops. And it continues with examples from people who have implemented those kinds of solutions in the field.
+They pick up where documentation stops. And they continue with examples from people who have implemented those kinds of solutions in the field.
 
 Not a replacement for documentation. A continuation of documentation.
 

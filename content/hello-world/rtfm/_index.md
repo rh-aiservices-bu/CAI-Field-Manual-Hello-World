@@ -1,6 +1,6 @@
 ---
 title: Run The Field Manual (RTFM)
-# description: "Run The Field Manual: the new RTFM. This section is the talk, one page per part."
+description: "The new RTFM: you and your agent run the manual. One page per part of the talk, in presentation order."
 weight: 70
 icon: fa-solid fa-book-open
 ---
@@ -12,7 +12,7 @@ icon: fa-solid fa-book-open
 
 ## Run The Field Manual
 
-You don't just read it. You and your agent run it .
+You don't just read it. You and your agent run it.
 
 Not just for the lab. Also from and for the field.
 {{< /slide >}}
@@ -32,3 +32,13 @@ Written for two audiences at once: the human who skims it, and the agent who run
 And this talk has no slides. What you're looking at is a page in the manual. It's interactive, the link stays up after the talk, you get to drive it yourselves.
 
 {{% /speaker-notes %}}
+
+## The arc, in order
+
+This section is the talk, one page per part, in the order they run. Walk it top to bottom:
+
+1. [Field Manual ≠ Documentation]({{< relref "/hello-world/rtfm/not-a-replacement" >}}) — a continuation, not a replacement.
+2. [Your manual, your values]({{< relref "/hello-world/rtfm/your-manual-your-values" >}}) — fill in the form; the page renders around your values.
+3. [Ask the agent]({{< relref "/hello-world/rtfm/ask-the-agent" >}}) — hand the page to any agent and ask it about the manual.
+4. [How we prepared]({{< relref "/hello-world/rtfm/how-we-prepared" >}}) — status-gated checks, built the way the manual teaches.
+5. [Call to action]({{< relref "/hello-world/rtfm/call-to-action" >}}) — adopt the pattern, use the manuals, share back.
