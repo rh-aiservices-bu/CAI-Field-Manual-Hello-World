@@ -15,11 +15,12 @@ Same conventions as every other page you've seen.
 
 ## Are you ready to build?
 
-Run this once before you edit anything. It checks that Hugo Extended (≥ 0.168.0) and Go (≥ 1.27) are installed and meet the minimum versions — the same prerequisites listed in [Editing]({{< relref "/hello-world/editing" >}}).
+Run this once before you edit anything. It checks that Hugo Extended (≥ 0.168.0) and Go (≥ 1.27) are installed and meet the minimum versions — the same prerequisites listed in [Editing]({{< relref "/hello-world/editing" >}}). Paste the block as-is; the parentheses run it in a subshell, so a failed check stops the check, not your terminal.
 
 {{% details summary="Show the check" %}}
 
 ```sh
+(
 command -v hugo >/dev/null \
   || { echo "❌ Hugo not found — install Hugo Extended ≥ 0.168.0: https://gohugo.io/installation/"; exit 1; }
 hugo version | grep -q extended \
@@ -30,6 +31,7 @@ echo "✅ Hugo $(hugo version | sed -n 's/.*v\([0-9.]*\).*/\1/p') (extended) —
 go version | grep -Eq 'go1\.(2[7-9]|[3-9][0-9])' \
   || { echo "❌ Go is missing or too old — need ≥ 1.27. Install from https://go.dev/dl/"; exit 1; }
 echo "✅ Go $(go version | sed -n 's/.*go\([0-9.]*\).*/\1/p') — meets requirement ≥ 1.27."
+)
 ```
 
 Expected output when everything is ready:
