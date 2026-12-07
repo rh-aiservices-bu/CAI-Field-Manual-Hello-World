@@ -6,13 +6,19 @@ icon: fa-solid fa-bullhorn
 ---
 
 {{< slide >}}
-## Adopt it. Build yours. {.slide-title}
+## Adopt. Build. Expand {.slide-title}
 
-## Use ours.
-
-## Share it back.
+## `red.ht/caifm`
 
 ---
+
+<div style="display:flex;justify-content:center">
+
+[![QR code linking to https://red.ht/caifm — the CAI Field Manuals library](qr-code.svg)](https://red.ht/caifm)
+
+</div>
+
+
 
 Pull requests welcome: your findings, your methods, from the field.
 
