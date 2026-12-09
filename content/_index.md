@@ -1,12 +1,4 @@
 ---
 title: CAI Field Manual
 description: A working skeleton for the field-manual example site.
-# Every branch of the tree renders expanded on every page: both sidebar tree
-# walkers honor sidebar_expanded as a per-section force-expand, and Home's
-# cascade sets it for the whole site. Without it the walkers render each
-# page's tree with only the active path open, so navigating to Chat folds
-# Field Manual. Manual chevron collapse now persists across pages via
-# localStorage td-sidebar-fold:v1 (Shell assets/js/sidebar-persist.js).
-cascade:
-  sidebar_expanded: true
 ---
