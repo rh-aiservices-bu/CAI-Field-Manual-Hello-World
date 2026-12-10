@@ -45,7 +45,7 @@ Steps:
 3. Scroll down to the slide; hotspot the line **A presentation for Jane**.
    - Caption: "No reload. The page is the presentation."
 4. Hotspot **By Speaker 1 and Speaker 2** → optional: edit Speaker 1/2.
-5. Hotspot **Welcome to KubeCon**.
+5. Hotspot **Welcome to KubeCon**, then the **Working on …** line below it (hold 2s — same form, same tokens, no reload). If pace allows, scroll back up and hotspot the **Cluster** field that feeds it.
 
 Reset the form to defaults after recording (or do this chapter in a scratch profile).
 

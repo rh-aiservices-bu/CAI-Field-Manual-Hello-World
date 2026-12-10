@@ -1,0 +1,45 @@
+{{- /* Arcade embed: interactive demo hosted on demo.arcade.software.
+     Usage: {{< arcade id="..." title="CAI Field Manuals" >}}
+     HTML: responsive iframe (16:9 + 41px Arcade chrome) plus Arcade's
+     popout message handler, so "open in full"/popout works from inside the
+     page. Replaces https://demo.arcade.software/<id> iframe embeds; do not
+     paste the raw embed snippet into content/.
+     Markdown/print/LLMS: plain link, iframe and script omitted. */ -}}
+{{- $id := .Get "id" -}}
+{{- if not $id -}}
+{{- errorf "arcade shortcode requires id (.Page %s)" .Page.Path -}}
+{{- end -}}
+{{- $title := .Get "title" | default "Arcade demo" -}}
+{{- $src := printf "https://demo.arcade.software/%s?embed&embed_mobile=tab&embed_desktop=modal&show_copy_link=true" $id -}}
+{{- $format := lower (.Page.Store.Get "tdOutputFormat" | default "html") -}}
+{{- if eq $format "markdown" -}}
+[{{ $title }} — interactive Arcade demo](https://demo.arcade.software/{{ $id }})
+{{- else -}}
+<!--ARCADE EMBED START-->
+{{- if not (.Page.Store.Get "arcadeHandlerEmitted") -}}
+{{- .Page.Store.Set "arcadeHandlerEmitted" true -}}
+<script>
+function onArcadeIframeMessage(e) {
+  if (e.origin !== 'https://demo.arcade.software' || !e.isTrusted) return;
+  const arcadeIframe = document.querySelector(`iframe[src*="${e.data.id}"]`);
+  if (!arcadeIframe || !arcadeIframe.contentWindow) return;
+  if (e.data.event === 'arcade-init') {
+    arcadeIframe.contentWindow.postMessage({event: 'register-popout-handler'}, '*');
+  }
+  if (e.data.event === 'arcade-popout-open') {
+    arcadeIframe.style['position'] = 'fixed';
+    arcadeIframe.style['z-index'] = '9999999';
+  }
+  if (e.data.event === 'arcade-popout-close') {
+    arcadeIframe.style['position'] = 'absolute';
+    arcadeIframe.style['z-index'] = 'auto';
+  }
+}
+window.addEventListener('message', onArcadeIframeMessage);
+</script>
+{{- end }}
+<div style="position: relative; padding-bottom: calc(56.2225% + 41px); height: 0px; width: 100%;">
+  <iframe src="{{ $src }}" title="{{ $title }}" frameborder="0" loading="lazy" webkitallowfullscreen mozallowfullscreen allowfullscreen allow="clipboard-write; autoplay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;"></iframe>
+</div>
+<!--ARCADE EMBED END-->
+{{- end -}}
