@@ -37,6 +37,8 @@ Fill in the form; the slide below renders around your values. Try your name and 
 
 Welcome to {{< customize event >}}
 
+Working on {{< customize cluster >}}
+
 {{< /slide >}}
 
 ## Where to go next
