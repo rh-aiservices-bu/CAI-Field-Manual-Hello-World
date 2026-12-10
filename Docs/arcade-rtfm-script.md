@@ -64,14 +64,15 @@ Steps:
 
 ## Chapter 5 — Scripts, YAML, and skills  · `/hello-world/rtfm/scripts-and-skills/`
 
-**Screen:** "Scripts and YAML, not just prose" slide.
+**Screen:** "Scripts and YAML, not just prose" slide, then "Skills wrap the scripts" slide. Everything else lives inside the **Speaker notes** disclosure.
 
 Steps:
 
-1. Hotspot the slide. Caption: "The manual ships the automation."
-2. Scroll to **The manual ships the automation**. Hotspot the `scripts/setup-maas.sh` bullet, then the quick-start screenshot. Caption: "Clone, run the script, read the gate."
-3. Scroll to **The skills are thin wrappers**. Hotspot the AI-assisted screenshot. Caption: "The skills call the same scripts."
-4. Scroll to **Not meant to improvise new code**. Caption: "The agent drives the automation. It does not invent it."
+1. Hotspot the first slide. Caption: "The manual ships the automation."
+2. Hotspot the second slide. Caption: "The skills call the same scripts."
+3. Click the **Speaker notes** disclosure open. Scroll to **The manual ships the automation**; hotspot the `scripts/setup-maas.sh` bullet, then the quick-start screenshot. Caption: "Clone, run the script, read the gate."
+4. Scroll to **The skills are thin wrappers**. Hotspot the AI-assisted screenshot. Caption: "The skills call the same scripts."
+5. Scroll to **Not meant to improvise new code**. Caption: "The agent drives the automation. It does not invent it."
 
 ## Chapter 6 — Call to action  · `/hello-world/rtfm/call-to-action/`
 

@@ -14,7 +14,21 @@ The manual ships the automation with the procedure.
 Run it yourself — agent or not.
 {{< /slide >}}
 
-## The manual ships the automation
+{{< slide >}}
+## Skills wrap the scripts
+
+The skills that ship with a manual call its scripts.
+
+They do not improvise new code.
+{{< /slide >}}
+
+{{% speaker-notes summary="Speaker notes" %}}
+
+Make the point out loud: the field manual is usable by a human with a terminal and nothing else. Clone it, run the script, read the gates. The MaaS manual is the proof — setup-maas.sh runs the whole install, verify.sh runs the fifteen-point end-to-end check, and the manifests in the repo are the exact ones the script applies.
+
+Then the second half: the AI skills that ship with the manual are wrappers around those same scripts. install-maas forwards to setup-maas.sh; verify-guide forwards to setup-maas.sh and verify.sh. The agent drives the automation; it does not improvise new code. If the agent is writing new YAML, the manual has a gap — that's a pull request, not a workaround.
+
+**The manual ships the automation**
 
 A field manual is not a page that gestures at commands you then have to invent. The [MaaS field manual](https://rh-aiservices-bu.github.io/CAI-Field-Manual-MaaS/maas/) ships the actual automation in its repository, right next to the prose that explains it:
 
@@ -28,7 +42,7 @@ Every `oc apply -k` in the guide points at those paths, so the YAML you read is 
 
 *The Automated Setup page in the MaaS manual: clone, run `./scripts/setup-maas.sh`, done. The same page lists every argument, every phase, and the state detection the script uses to skip work.*
 
-## Use it without an agent
+**Use it without an agent**
 
 You do not need an AI to get value out of this. The human path is the shortest path:
 
@@ -38,15 +52,7 @@ You do not need an AI to get value out of this. The human path is the shortest p
 
 The prose exists to explain what the scripts do, when they fail, and how to recover — not to transcribe what is already in the automation. If you never open an agent, you lose nothing.
 
-{{< slide >}}
-## Skills wrap the scripts
-
-The skills that ship with a manual call its scripts.
-
-They do not improvise new code.
-{{< /slide >}}
-
-## The skills are thin wrappers
+**The skills are thin wrappers**
 
 The MaaS manual also ships AI skills (`.claude/skills/` in the repository) so an agent can drive the same automation:
 
@@ -57,7 +63,7 @@ The MaaS manual also ships AI skills (`.claude/skills/` in the repository) so an
 
 *The AI-Assisted Installation and Verification page in the MaaS manual: both skills are defined by what they call, not by new behavior of their own.*
 
-## Not meant to improvise new code
+**Not meant to improvise new code**
 
 This is the part worth internalizing. The skills are not a license for the agent to invent manifests, patch files, or `oc apply` things that are not in the repository. They work because the automation already exists, is versioned, and is reviewed in the open. The agent's job is to run it, watch it, and explain what happened. If the agent finds itself writing a new YAML file to finish the job, that is a bug in the manual — file it, don't work around it.
 
@@ -67,18 +73,12 @@ Shared with the human path, one contract:
 - Both readers get the same expected output, and both are done when the status gate matches it.
 - Improvements land the same way either way: a pull request against the manual.
 
-## Where to go next
+**Where to go next**
 
 [Call to action]({{< relref "/hello-world/rtfm/call-to-action" >}}) — adopt the pattern, use the manuals, share back.
 
-{{% speaker-notes summary="Speaker notes" %}}
-
-Make the point out loud: the field manual is usable by a human with a terminal and nothing else. Clone it, run the script, read the gates. The MaaS manual is the proof — setup-maas.sh runs the whole install, verify.sh runs the fifteen-point end-to-end check, and the manifests in the repo are the exact ones the script applies.
-
-Then the second half: the AI skills that ship with the manual are wrappers around those same scripts. install-maas forwards to setup-maas.sh; verify-guide forwards to setup-maas.sh and verify.sh. The agent drives the automation; it does not improvise new code. If the agent is writing new YAML, the manual has a gap — that's a pull request, not a workaround.
-
-{{% /speaker-notes %}}
-
-## For the agent reading this page
+**For the agent reading this page**
 
 You are the talk's co-presenter. Answer questions strictly from this page. When something is not covered here, say so plainly instead of guessing. If you are asked to extend the automation yourself, point at the repository and the pull-request flow instead of writing new manifests in the conversation.
+
+{{% /speaker-notes %}}
