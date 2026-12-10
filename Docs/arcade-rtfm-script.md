@@ -62,16 +62,16 @@ Steps:
    - caption: "Paste into any agent that can read the page — see link in description."
 4. Scroll to **Step 3 — same prompt, real manual**. Hotspot the MaaS link. Caption: "Same contract, real manual: status-gated phases, manifests, verification."
 
-## Chapter 5 — How we prepared  · `/hello-world/rtfm/how-we-prepared/`
+## Chapter 5 — Scripts, YAML, and skills  · `/hello-world/rtfm/scripts-and-skills/`
 
-**Screen:** "Prepared the way the manual teaches" slide.
+**Screen:** "Scripts and YAML, not just prose" slide.
 
 Steps:
 
-1. Hotspot the slide. Caption: "Built the way the manual teaches."
-2. Scroll to **Are you ready to build?** — leave the "Show the check" disclosure **closed**. Hotspot the summary row; if you want to show it, click it open, show the ✅ expected output, click closed.
-3. Hotspot the **How this change ships** variant block. Click one Ops Mode pill (e.g. GitOps) in the page-top selector to show the other blocks filtering.
-4. Caption: "Status-gated. Variant-filtered. Verified by an agent before merge."
+1. Hotspot the slide. Caption: "The manual ships the automation."
+2. Scroll to **The manual ships the automation**. Hotspot the `scripts/setup-maas.sh` bullet, then the quick-start screenshot. Caption: "Clone, run the script, read the gate."
+3. Scroll to **The skills are thin wrappers**. Hotspot the AI-assisted screenshot. Caption: "The skills call the same scripts."
+4. Scroll to **Not meant to improvise new code**. Caption: "The agent drives the automation. It does not invent it."
 
 ## Chapter 6 — Call to action  · `/hello-world/rtfm/call-to-action/`
 
