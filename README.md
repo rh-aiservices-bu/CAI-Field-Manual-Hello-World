@@ -7,11 +7,7 @@ look like: chronological field-work notes — editing → set up → operate
 → things that broke → customize → teardown — where every command is followed
 by a verify step with literal expected output, and known issues are documented
 where the reader hits them.
-In this Hello World repo the four shipped bundles are `editing`, `customize`,
-`what-is-a-field-manual` (the introduction), and `rtfm` (the talk);
-`set-up`, `operate`, `things-that-broke`, and `teardown` are stubs you create
-by following
-[Writing the field manual](https://rh-aiservices-bu.github.io/CAI-Field-Manual-Hello-World/hello-world/what-is-a-field-manual/writing-the-field-manual/).
+In this Hello World repo the four shipped bundles are `editing`, `customize`, `what-is-a-field-manual` (the introduction), and `rtfm` (the talk). The remaining bundles — `set-up`, `operate`, `things-that-broke`, and `teardown` — are stubs you create by following [Writing the field manual](https://rh-aiservices-bu.github.io/CAI-Field-Manual-Hello-World/hello-world/what-is-a-field-manual/writing-the-field-manual/).
 
 This repo is the **rendered site + all content**. Look-and-feel, layout
 overrides, and build rules come from the
