@@ -37,3 +37,7 @@ That's why it's written by the people doing the field work, as well as their AI 
 ## Is the field manual a replacement for documentation?
 
 No, not at all. It is not a replacement. It is a continuation. It goes beyond the things that documentation is allowed to cover and into actual field-based implementations.
+
+## Where to go next
+
+[Your manual, your values]({{< relref "/hello-world/rtfm/your-manual-your-values" >}}) — set the tokens once; every page renders around your values.

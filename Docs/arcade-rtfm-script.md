@@ -5,7 +5,7 @@ chapter per page, in pager order. Pace ~15 seconds per chapter, ~2 minutes total
 
 **Setup before recording**
 
-- Shipped defaults in the Customize form (`a-customer`, `.ocp.abcd.sandbox1234.opentlc.com`, Show all, 3.6, Erwan, Roberto, Summit).
+- Shipped defaults in the Customize form (`a-customer`, `.ocp.abcd.sandbox1234.opentlc.com`, Show all, 3.6, Speaker 1, Speaker 2, Example Event).
 - Browser storage cleared for the site (or use a fresh profile) so the form starts at defaults.
 - Build: `hugo --environment production` and serve `public/`, or use the dev server at `/CAI-Field-Manual-Hello-World/`.
 - Record at 1280×720 or larger; the `.td-slide` blocks are full-width centered.
@@ -24,7 +24,7 @@ chapter per page, in pager order. Pace ~15 seconds per chapter, ~2 minutes total
 
 - Hotspot: none. Hold 3s.
 - Caption: "You don't read the manual. You and your agent run it."
-- Note: the "The arc, in order" list at the bottom is the roadmap — scroll to it for one second to show the six parts, then scroll back up.
+- Note: the "The arc, in order" list at the bottom is the roadmap — scroll to it for one second to show the five parts, then scroll back up.
 
 ## Chapter 2 — Not a replacement  · `/hello-world/rtfm/not-a-replacement/`
 
@@ -44,7 +44,7 @@ Steps:
 2. Hotspot on the **Event** field. Type `KubeCon`.
 3. Scroll down to the slide; hotspot the line **A presentation for Jane**.
    - Caption: "No reload. The page is the presentation."
-4. Hotspot **By Erwan and Roberto** → optional: edit Speaker 1/2.
+4. Hotspot **By Speaker 1 and Speaker 2** → optional: edit Speaker 1/2.
 5. Hotspot **Welcome to KubeCon**.
 
 Reset the form to defaults after recording (or do this chapter in a scratch profile).
@@ -75,7 +75,7 @@ Steps:
 
 ## Chapter 6 — Call to action  · `/hello-world/rtfm/call-to-action/`
 
-**Screen:** "Adopt it. Build yours. / Use ours. / Share it back." slide, then "Where to go next".
+**Screen:** "Adopt. Build. Expand / `red.ht/caifm`" slide with QR code, then "Where to go next".
 
 Steps:
 
