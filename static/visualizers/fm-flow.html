@@ -95,9 +95,8 @@ const diagram = {
   },
   canvas: { width: 1080, height: 640 },
   nodes: {
-    oink:  { x: 130, y: 58, w: 200, h: 58, label: "Oink", sublabel: "pgsty/oink v1.4.0 · theme", color: "#8b949e", fontSize: 13 },
-    hugo:  { x: 360, y: 58, w: 180, h: 58, label: "Hugo", sublabel: "Extended ≥ 0.168 · Go ≥ 1.27", color: "#8b949e", fontSize: 12 },
-    shell: { x: 580, y: 58, w: 300, h: 58, label: "Shell brings Hugo + Oink", sublabel: "CAI-Field-Manual-Shell · Hugo module", color: "#58a6ff", fontSize: 14 },
+    oink:  { x: 250, y: 58, w: 220, h: 58, label: "Oink", sublabel: "docs theme", color: "#8b949e", fontSize: 13 },
+    shell: { x: 610, y: 58, w: 300, h: 58, label: "Shell", sublabel: "CAI-Field-Manual-Shell · shared chrome", color: "#58a6ff", fontSize: 14 },
 
     row1: { x: 10, y: 138, w: 1080, h: 250, type: "boundary", label: "Manuals (5–10) — each repo owns its content, each deploys as its own Pages site", color: "#8b949e", labelAlign: "left" },
 
@@ -115,29 +114,23 @@ const diagram = {
     s4: { x: 722, y: 248, w: 170, h: 42, label: "own site", sublabel: "…", color: "#8b949e", fontSize: 12 },
     s5: { x: 892, y: 248, w: 180, h: 42, label: "own site", sublabel: "…", color: "#8b949e", fontSize: 12 },
 
-    library:      { x: 300, y: 420, w: 490, h: 62, label: "Library  —  aggregator", sublabel: "CAI-Field-Manual-Library · mounts all manuals · one build", color: "#79c0ff", fontSize: 14 },
+    library:      { x: 300, y: 420, w: 490, h: 62, label: "Library  —  aggregator", sublabel: "CAI-Field-Manual-Library · mounts all manuals", color: "#79c0ff", fontSize: 14 },
     library_site: { x: 390, y: 530, w: 310, h: 56, label: "Library site", sublabel: "…/Library/  ·  red.ht/caifm", color: "#79c0ff", fontSize: 13 }
   },
   tooltips: {
     oink: {
       title: "Oink — theme",
       description: "Upstream docs theme. Shell is the intended importer; MaaS and Library still import it directly (target: Shell only).",
-      details: [["Upstream", "pgsty/oink v1.4.0"], ["Imported by", "Shell only"]]
-    },
-    hugo: {
-      title: "Hugo + Go — generator",
-      description: "Hugo Extended builds every manual and Library. Shell holds the reference hugoVersion pin; every site still repeats hugoVersion.min in its own hugo.yaml (not yet centralized).",
-      details: [["Version", "Hugo Extended ≥ 0.168, Go ≥ 1.27"], ["Reference pin", "Shell hugo.yaml → hugoVersion.min: 0.168.0"], ["Per-site", "each hugo.yaml also declares hugoVersion.min"]]
+      details: [["Upstream", "pgsty/oink"], ["Imported by", "Shell only"]]
     },
     shell: {
-      title: "Shell — what brings Hugo + Oink into the system",
-      description: "Hugo module with no content, no baseURL, no own Pages. Imports Oink and holds the reference Hugo version — so chrome changes ship once. Every manual and Library should import Shell, not Oink directly.",
+      title: "Shell — shared chrome + theme",
+      description: "Shared chrome and theme with no content of its own and no Pages site. Imports Oink — so chrome changes ship once. Every manual and Library should use Shell, not Oink directly.",
       details: [
         ["Repo", "rh-aiservices-bu/CAI-Field-Manual-Shell"],
-        ["Imports Oink", "module.imports → pgsty/oink v1.4.0"],
-        ["Hugo version", "reference hugoVersion.min (sites still repeat it)"],
+        ["Imports", "Oink theme (pinned)"],
         ["Owns", "layouts/ · assets/{js,scss} · static/ · scripts/publication-gate.sh"],
-        ["Today", "Hello-World + Migration import Shell ✅ — MaaS + Library still import Oink directly (target: Shell)"]
+        ["Today", "Hello-World + Migration build on Shell ✅ — MaaS + Library still on Oink directly (target: Shell)"]
       ],
       links: [["Shell repo", "https://github.com/rh-aiservices-bu/CAI-Field-Manual-Shell"]]
     },
@@ -158,32 +151,31 @@ const diagram = {
     },
     m3: { title: "Inference — planned", description: "Fourth manual on the roadmap.", details: [["Status", "planned"]] },
     m4: { title: "Manual 5 — and beyond", description: "We expect 5–10 manuals total. Adding one is the same PR in Library every time.", details: [["Add", "clone Hello-World → own repo → manual content"]] },
-    m5: { title: "Manuals 6 … 10", description: "Library scales without code changes — just more mounts. One build, one nav, one search.", details: [["Scale", "5–10 manuals, no infra per manual"]] },
+    m5: { title: "Manuals 6 … 10", description: "Library scales without per-manual changes. One nav, one search.", details: [["Scale", "5–10 manuals, no infra per manual"]] },
     s0: { title: "Standalone site", description: "Each manual deploys independently to its own Pages.", details: [["URL", "…/CAI-Field-Manual-Hello-World/"]] },
     s1: { title: "Standalone site", description: "Same.", details: [["URL", "…/CAI-Field-Manual-MaaS/"]] },
     s2: { title: "Standalone site", description: "Same.", details: [["URL", "…/CAI-Field-Manual-Migration-2-3/"]] },
     library: {
       title: "Library — aggregator",
-      description: "One Hugo site that mounts all manuals. Does not own manual content — just aggregates. How it mounts is not critical to the story.",
-      details: [["Repo", "CAI-Field-Manual-Library"], ["Role", "aggregator — mounts all manuals · union nav/search · one build"], ["Gap", "bot push (GITHUB_TOKEN) doesn't trigger Pages — needs PAT or dispatch; MaaS mount path is wrong"]]
+      description: "One site that serves all manuals. Does not own manual content — just aggregates. How it mounts is not critical to the story.",
+      details: [["Repo", "CAI-Field-Manual-Library"], ["Role", "aggregator — mounts all manuals · union nav/search"], ["Gap", "bot push (GITHUB_TOKEN) doesn't trigger Pages — needs PAT or dispatch; MaaS mount path is wrong"]]
     },
     library_site: { title: "Library site — front door", description: "The only URL most readers need.", details: [["Published to", "…/CAI-Field-Manual-Library/"], ["Short", "red.ht/caifm"]] }
   },
   flows: {
     supply: {
-      label: "Hugo + chrome",
+      label: "1 — Chrome supply (Shell + Oink)",
       steps: [
-        { text: "Shell imports Oink and holds the reference Hugo version — sites still repeat the hugoVersion pin", mode: "arrow", from: "oink", to: "shell", color: "#58a6ff", num: 1 },
-        { text: "Hugo version is the same story — Shell is the reference, not yet the single source", mode: "arrow", from: "hugo", to: "shell", color: "#58a6ff", num: 2 },
-        { text: "Live: Hello-World and Migration already import Shell", mode: "arrow", from: "shell", to: "m0", color: "#58a6ff", num: 3, glow: "m0" },
-        { text: "Library will also import Shell — today Library + MaaS still import Oink directly (target)", mode: "arrow", from: "shell", to: "library", color: "#58a6ff", num: 4, glow: "library", waypoints: [{ x: 1085, y: 65 }, { x: 1085, y: 405 }] },
-        { text: "Library mounts all manuals — one build → Library site", mode: "arrow", from: "library", to: "library_site", color: "#3fb950", num: 5 }
+        { text: "Shell imports Oink and holds the shared theme reference", mode: "arrow", from: "oink", to: "shell", color: "#58a6ff", num: 1 },
+        { text: "Live: Hello-World and Migration already build on Shell", mode: "arrow", from: "shell", to: "m0", color: "#58a6ff", num: 2, glow: "m0" },
+        { text: "Library will also build on Shell — today Library + MaaS still use Oink directly (target)", mode: "arrow", from: "shell", to: "library", color: "#58a6ff", num: 3, glow: "library", waypoints: [{ x: 1085, y: 65 }, { x: 1085, y: 405 }] },
+        { text: "Library mounts all manuals — one publication → Library site", mode: "arrow", from: "library", to: "library_site", color: "#3fb950", num: 4 }
       ]
     },
     manual_life: {
       label: "2 — A manual's life (Hello-World)",
       steps: [
-        { text: "Manual imports Shell — gets chrome (layouts/assets/scripts) + theme for free", mode: "arrow", from: "shell", to: "m0", color: "#58a6ff", num: 1 },
+        { text: "Manual builds on Shell — gets chrome (layouts/assets/scripts) + theme for free", mode: "arrow", from: "shell", to: "m0", color: "#58a6ff", num: 1 },
         { text: "Deploys alone to its own Pages site", mode: "arrow", from: "m0", to: "s0", color: "#3fb950", num: 2 },
         { text: "Also appears in Library — just an aggregator, no manual-side wiring", mode: "arrow", from: "m0", to: "library", color: "#58a6ff", num: 3, waypoints: [{ x: 1085, y: 185 }, { x: 1085, y: 405 }] }
       ]
@@ -193,7 +185,7 @@ const diagram = {
       steps: [
         { text: "All 5–10 manuals mount into Library — same arrow each time", mode: "arrow", from: "m0", to: "library", color: "#58a6ff", num: 1, waypoints: [{ x: 1085, y: 170 }, { x: 1085, y: 400 }] },
         { text: "MaaS does too (extra shortcodes/assets travel with it)", mode: "arrow", from: "m1", to: "library", color: "#58a6ff", num: 2, waypoints: [{ x: 1090, y: 195 }, { x: 1090, y: 415 }] },
-        { text: "One Library build — one nav, one search, all books on a shelf → Library site", mode: "arrow", from: "library", to: "library_site", color: "#3fb950", num: 3 }
+        { text: "One Library — one nav, one search, all books on a shelf → Library site", mode: "arrow", from: "library", to: "library_site", color: "#3fb950", num: 3 }
       ]
     },
     add: {
@@ -218,7 +210,7 @@ const diagram = {
       phase: "request",
       label: "Relationship",
       headers: [
-        { value: "Oink + Hugo → Shell (reference pins)", style: "keep", id: "h-supply" },
+        { value: "Oink → Shell → manuals + Library", style: "keep", id: "h-supply" },
         { value: "Shell → manuals (5–10) + Library", style: "keep", id: "h-manuals" },
         { value: "Manual → own site + Library → Library site", style: "keep", id: "h-sites" }
       ],
