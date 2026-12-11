@@ -255,13 +255,17 @@ and append the PR/commit. New findings take the next free B-number.
   given CI runs it from `ref: main` rather than the pinned 4adf78646ad1
   (B9)?
 - RSS feeds carry `<generator>Hugo</generator>` from the pinned oink
-  theme's `layouts/_partials/content/rss.html:29` and
-  `layouts/blog/rss.xml:31` (verified against
-  `github.com/pgsty/oink@v1.4.0` in the module cache). This repo disabled
-  Hugo core's auto-injected `<meta name="generator">` via
-  `disableHugoGeneratorInject: true` in `hugo.yaml`; the RSS tag is theme
-  output, so dropping it here means shadowing a theme partial. Fix in the
-  Shell/oink layer (or upstream), not by overriding locally.
+  theme. Verified against `github.com/pgsty/oink@v1.4.0` in the module
+  cache: both feed templates emit it as plain static markup —
+  `layouts/_partials/content/rss.html:29` (wrapped by the standalone
+  `layouts/_default/rss.xml:1` and `layouts/landing.rss.xml:4`, not
+  wraps of the default) and `layouts/blog/rss.xml:31`. Neither file
+  `{{ define }}`-blocks the other, so overriding just these two paths in
+  Shell is a contained override, not a deep fork — and the Shell can ship
+  the two templates in one bump if it already copies theme layouts.
+  No action in this repo: `disableHugoGeneratorInject: true` in
+  `hugo.yaml` covers the HTML head only. Fix in the Shell/oink layer (or
+  upstream); do not shadow the theme partials here.
 
 ## Reviewed clean (no action)
 - Every customize token used (`user`, `cluster`) is declared in
