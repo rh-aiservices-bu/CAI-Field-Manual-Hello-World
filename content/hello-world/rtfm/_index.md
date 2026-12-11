@@ -1,5 +1,5 @@
 ---
-title: Run The Field Manual (RTFM)
+title: Run The Field Manual
 description: "The new RTFM: you and your agent run the manual. One page per part of the talk, in presentation order."
 weight: 70
 icon: fa-solid fa-book-open
