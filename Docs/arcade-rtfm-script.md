@@ -72,7 +72,7 @@ Steps:
 2. Hotspot the second slide. Caption: "The skills call the same scripts."
 3. Click the **Speaker notes** disclosure open. Scroll to **The manual ships the automation**; hotspot the `scripts/setup-maas.sh` bullet, then the quick-start screenshot. Caption: "Clone, run the script, read the gate."
 4. Scroll to **The skills are thin wrappers**. Hotspot the AI-assisted screenshot. Caption: "The skills call the same scripts."
-5. Scroll to **Not meant to improvise new code**. Caption: "The agent drives the automation. It does not invent it."
+5. Scroll to **Not meant to improvise new code**. Caption: "The agent drives the automation. It invents nothing the run depends on."
 
 ## Chapter 6 — Call to action  · `/hello-world/rtfm/call-to-action/`
 

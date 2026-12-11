@@ -19,14 +19,14 @@ Run it yourself — agent or not.
 
 The skills that ship with a manual call its scripts.
 
-They do not improvise new code.
+They invent nothing the run depends on.
 {{< /slide >}}
 
 {{% speaker-notes summary="Speaker notes" %}}
 
 Make the point out loud: the field manual is usable by a human with a terminal and nothing else. Clone it, run the script, read the gates. The MaaS manual is the proof — setup-maas.sh runs the whole install, verify.sh runs the fifteen-point end-to-end check, and the manifests in the repo are the exact ones the script applies.
 
-Then the second half: the AI skills that ship with the manual are wrappers around those same scripts. install-maas forwards to setup-maas.sh; verify-guide forwards to setup-maas.sh and verify.sh. The agent drives the automation; it does not improvise new code. If the agent is writing new YAML, the manual has a gap — that's a pull request, not a workaround.
+Then the second half: the AI skills that ship with the manual are wrappers around those same scripts. install-maas forwards to setup-maas.sh; verify-guide forwards to setup-maas.sh and verify.sh. The agent drives the automation. If the agent is writing new YAML the run depends on, the manual has a gap, and the gap closes by pull request, not workaround. Diagnosis is different: a debug pod that gets deleted leaves nothing behind. What is not allowed is ending a run with the cluster ahead of the repo and nothing recording it. Say the clock out loud: the run is done when the pull request exists, the pull request is done when it merges, and until merge the drift lives on the cluster, annotated, for the next reader. The rush case is the test: a promotion PR filed because the customer is waiting is exactly the one that should not merge quietly, and the recorded drift is what makes it reviewable.
 
 **The manual ships the automation**
 
@@ -65,7 +65,9 @@ The MaaS manual also ships AI skills (`.claude/skills/` in the repository) so an
 
 **Not meant to improvise new code**
 
-This is the part worth internalizing. The skills are not a license for the agent to invent manifests, patch files, or `oc apply` things that are not in the repository. They work because the automation already exists, is versioned, and is reviewed in the open. The agent's job is to run it, watch it, and explain what happened. If the agent finds itself writing a new YAML file to finish the job, that is a bug in the manual — file it, don't work around it.
+This is the part worth internalizing. The skills are not a license for the agent to invent manifests, patch files, or `oc apply` things that are not in the repository. They work because the automation already exists, is versioned, and is reviewed in the open. The agent's job is to run it, watch it, and explain what happened. The line is not "never write YAML". It is: nothing the run depends on stays improvised. Throwaway YAML for diagnosis is fine: a debug pod, an ephemeral job, a probe patch you undo. The moment the run needs a change to succeed, that change belongs in the repository, as a manifest or as an anticipated auto-fix. The MaaS manual already works this way: its verify.sh detects an OOMKilled gateway and patches it, as reviewed, versioned code. If the agent finds itself writing new YAML to finish the job, the manual has a gap, and the gap closes by pull request, not workaround.
+
+Mid-run the rule has a clock. Apply the smallest change that unblocks the run, record it where the next reader will see it (an annotation on the patched resource, or a line in the run's state file), and the run is not done until the pull request is open. If a run-dependent fix is not worth a pull request, it was not worth applying.
 
 Shared with the human path, one contract:
 
@@ -79,6 +81,6 @@ Shared with the human path, one contract:
 
 **For the agent reading this page**
 
-You are the talk's co-presenter. Answer questions strictly from this page. When something is not covered here, say so plainly instead of guessing. If you are asked to extend the automation yourself, point at the repository and the pull-request flow instead of writing new manifests in the conversation.
+You are the talk's co-presenter. Answer questions strictly from this page. When something is not covered here, say so plainly instead of guessing. If you are asked to extend the automation yourself, point at the repository and the pull-request flow instead of writing new manifests in the conversation. If a run you are driving needs a fix the manual does not have, that is unblocking, not extending: apply the smallest one that unblocks it, record it on the cluster, and name the pull request that will carry it.
 
 {{% /speaker-notes %}}
