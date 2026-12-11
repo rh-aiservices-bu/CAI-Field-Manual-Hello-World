@@ -256,13 +256,14 @@ and append the PR/commit. New findings take the next free B-number.
   (B9)?
 - RSS feeds carry `<generator>Hugo</generator>` from the pinned oink
   theme. Verified against `github.com/pgsty/oink@v1.4.0` in the module
-  cache: both feed templates emit it as plain static markup —
-  `layouts/_partials/content/rss.html:29` (wrapped by the standalone
-  `layouts/_default/rss.xml:1` and `layouts/landing.rss.xml:4`, not
-  wraps of the default) and `layouts/blog/rss.xml:31`. Neither file
-  `{{ define }}`-blocks the other, so overriding just these two paths in
-  Shell is a contained override, not a deep fork — and the Shell can ship
-  the two templates in one bump if it already copies theme layouts.
+  cache: the tag is plain static markup in two files only —
+  `layouts/_partials/content/rss.html:29` (the shared RSS template;
+  wrapped one-line by `layouts/_default/rss.xml:1` and
+  `layouts/landing.rss.xml:4`, so overriding the partial covers the
+  default and landing feeds) and `layouts/blog/rss.xml:31` (a standalone
+  template that inlines its own copy and does not use the partial).
+  Overriding just these two files in Shell is a contained override, not
+  a deep fork — no `{{ define }}` blocks involved.
   No action in this repo: `disableHugoGeneratorInject: true` in
   `hugo.yaml` covers the HTML head only. Fix in the Shell/oink layer (or
   upstream); do not shadow the theme partials here.
