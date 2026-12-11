@@ -268,6 +268,14 @@ and append the PR/commit. New findings take the next free B-number.
 - Is `shell/scripts/publication-gate.sh` stable across Shell commits,
   given CI runs it from `ref: main` rather than the pinned 4adf78646ad1
   (B9)?
+- RSS feeds carry `<generator>Hugo</generator>` from the pinned oink
+  theme's `layouts/_partials/content/rss.html:29` and
+  `layouts/blog/rss.xml:31` (verified against
+  `github.com/pgsty/oink@v1.4.0` in the module cache). This repo disabled
+  Hugo core's auto-injected `<meta name="generator">` via
+  `disableHugoGeneratorInject: true` in `hugo.yaml`; the RSS tag is theme
+  output, so dropping it here means shadowing a theme partial. Fix in the
+  Shell/oink layer (or upstream), not by overriding locally.
 
 ## Reviewed clean (no action)
 - Every customize token used (`user`, `cluster`) is declared in
