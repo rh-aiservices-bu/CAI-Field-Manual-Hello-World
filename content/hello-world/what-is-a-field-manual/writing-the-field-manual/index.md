@@ -25,22 +25,7 @@ You will take the blank skeleton to a publication-gated field manual: duplicate 
 ### Prerequisites
 
 - The definition you are writing against: [What is a Field Manual?]({{< relref "/hello-world/what-is-a-field-manual/definition" >}}). Read it first.
-- Hugo Extended ≥ 0.168. Check with:
-
-```sh
-hugo version
-```
-
-Expected output: a version line at or above `hugo v0.168.0+extended`.
-
-- Go ≥ 1.27. Check with:
-
-```sh
-go version
-```
-
-Expected output: a version line at or above `go version go1.27`.
-
+- The rendering toolchain installed and verified (Hugo Extended and Go). Follow [Editing]({{< relref "/hello-world/editing" >}}) §1; come back once `hugo version` and `go version` both check out.
 - A clone of this repo. Check with:
 
 ```sh
@@ -116,7 +101,7 @@ Expected output:
 200
 ```
 
-A 404 at the root (`http://localhost:1313/`) is normal: `baseURL` contains a path, so the dev server serves under `/CAI-Field-Manual-Hello-World/`.
+A 404 at the root (`http://localhost:1313/`) is normal: the site lives under the `/CAI-Field-Manual-Hello-World/` path, so the dev server serves under that prefix.
 
 5. Stop the dev server, then run the publication gate from [Editing]({{< relref "/hello-world/editing" >}}) (§3, Production build): the production build, followed by the warning gate that asserts no WARN lines except the known LibSass one. A clean gate prints no WARN output; the LibSass warning in the direct build's own output is expected, not a failure.
 

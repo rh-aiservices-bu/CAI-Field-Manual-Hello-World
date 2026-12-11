@@ -57,7 +57,7 @@ The rows under **Page actions** take the current page elsewhere, usually to your
 
 Choosing **Feed it to my AI Agent** opens a dialog titled *Feed this to your AI Agent* with a single `Copy prompt` button:
 
-- The prompt tells your agent to clone this repository, read the manual's markdown directly — no Hugo install or dev server needed — report what it covers, and ask you what to do next. It builds or serves the site only when a task actually needs rendered output.
+- The prompt tells your agent to clone this repository, read the manual's markdown directly — no site build or preview server needed — report what it covers, and ask you what to do next. It renders the site only when a task actually needs rendered output.
 - Click **Copy prompt** to copy it, then paste it into Claude Code or Codex. The label briefly flips to `Copied` to confirm.
 - Close the dialog with `×`, by clicking outside it, or with <kbd>esc</kbd>.
 

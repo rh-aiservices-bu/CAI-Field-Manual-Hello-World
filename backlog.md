@@ -74,18 +74,19 @@ and append the PR/commit. New findings take the next free B-number.
   them) so section front matter is consistent.
 
 ### B8 (MED) — Visualizer loads executable third-party JS/CSS from a personal GitHub Pages account, unpinned
-- [ ] Vendor or pin the FlowStory library.
-- Evidence: `flow.html:7` and `static/visualizers/fm-flow.html:7` load
+- [x] Obsolete — resolved by deletion in 35bdc79 and 52b1965.
+- Evidence (historical): `flow.html:7` and `static/visualizers/fm-flow.html:7` load
   `<link rel="stylesheet" href="https://noyitz.github.io/flowstory/templates/style.css">`,
   and `flow.html:55` / `fm-flow.html:55`
   `import { FlowStory } from 'https://noyitz.github.io/flowstory/src/index.js';`
-  — every view of the flow page executes whatever is currently deployed to
+  — every view of the flow page executed whatever was deployed to
   that personal Pages site; no version pin, and ES-module imports cannot
-  use SRI, so there is no integrity check.
-- Fix: vendor the library into `static/` (or import a pinned self-hosted
-  copy) so the published site never loads executable JS from
-  noyitz.github.io. Severity honest for a public docs page: medium, not
-  high — no secrets on the page.
+  use SRI.
+- Resolution: the FlowStory visualizer was judged noise on the Flow page
+  (the whiteboard sketch already carries the topology) and removed
+  entirely — `static/visualizers/fm-flow.html`, root `flow.html`, and the
+  `layouts/_shortcodes/visualizer.html` caller. No third-party JS remains
+  to pin. Commits: 35bdc79 (page + root copy), 52b1965 (data file + shortcode).
 
 ### B9 (MED) — CI runs the publication gate from Shell `ref: main`; actions tag-pinned
 - [ ] Pin the gate-script source and the actions.
@@ -107,18 +108,16 @@ and append the PR/commit. New findings take the next free B-number.
   one.
 
 ### B10 (LOW) — flow diagram's bundle list omits what-is-a-field-manual and reads as a shipped inventory
-- [ ] Update the diagram's Hello-World node.
-- Evidence: `flow.html:104` / `static/visualizers/fm-flow.html:104` set
-  `sublabel: "template · 6 bundles"`, and `:146-147` describe "Blank
-  skeleton with 6 bundles" with content
-  `(editing · set-up · operate · things-that-broke · customize · teardown)`.
-  That six-bundle list mirrors AGENTS.md's template definition (which also
-  omits `what-is-a-field-manual/`), but the repo actually ships
-  `editing/`, `customize/`, `what-is-a-field-manual/` — and unlike the
-  README, this diagram renders to end readers on the shipped flow page
-  (`content/hello-world/what-is-a-field-manual/flow/index.md:8`).
-- Fix: name the shipped bundles (or mark the four template ones as
-  placeholders) so readers of the flow page see the real state.
+- [x] Obsolete — resolved by deletion in 35bdc79 and 52b1965.
+- Evidence (historical): `flow.html:104` / `static/visualizers/fm-flow.html:104` set
+  `sublabel: "template · 6 bundles"` with the six-bundle template list
+  `(editing · set-up · operate · things-that-broke · customize · teardown)`,
+  which read as a shipped inventory while the repo ships
+  `editing/`, `customize/`, `what-is-a-field-manual/`.
+- Resolution: the FlowStory diagram (the node that carried the stale
+  "6 bundles" sublabel) was removed entirely; the Flow page now renders
+  only the whiteboard sketch PNG. Not "fixed" by renaming bundles — the
+  artifact itself is gone.
 
 ### B11 (MED) — CI installs unpinned sass-embedded the build doesn't use
 - [ ] Drop the steps or pin a version.
@@ -162,38 +161,39 @@ and append the PR/commit. New findings take the next free B-number.
   (defense-in-depth).
 
 ### B15 (LOW) — FlowStory load-error overlay interpolates error text into innerHTML
-- [ ] Build the error overlay with textContent.
-- Evidence: `flow.html:252` / `static/visualizers/fm-flow.html:252`
+- [x] Obsolete — resolved by deletion in 52b1965.
+- Evidence (historical): `flow.html:252` / `static/visualizers/fm-flow.html:252`
   `document.body.innerHTML = \`...<pre>${e.message}\n\n${e.stack||''}</pre>\`;`
-  — unescaped, though the only source is a FlowStory load failure;
+  — unescaped, though the only source was a FlowStory load failure;
   attacker-controlled only via B8's remote library.
-- Fix: use `textContent` for the message/stack nodes (hygiene).
+- Resolution: the file carrying the overlay was deleted; no FlowStory, no
+  error overlay, no innerHTML sink. Commit: 52b1965.
 
 ### B16 (LOW) — visualizer shortcode has no guards for missing/misspelled params
-- [ ] Fail loudly on bad `embed`/`file` values.
-- Evidence: `layouts/_shortcodes/visualizer.html:8` and `:30`
+- [x] Obsolete — resolved by deletion in 52b1965.
+- Evidence (historical): `layouts/_shortcodes/visualizer.html:8` and `:30`
   `{{ if eq (.Get "embed") "true" }}` with no default or warning —
-  `embed="True"`/`embed=1` silently renders the bare link at `:52`;
-  missing `file` yields `href=""` via `relURL` (`:33-34,52`) instead of a
-  template error.
-- Fix: validate params (e.g. `with`/`default` guards or `errorf`) so a
-  typo fails the build.
+  `embed="True"`/`embed=1` silently rendered the bare link; missing
+  `file` yielded `href=""` via `relURL` instead of a template error.
+- Resolution: the shortcode whose params needed guarding was deleted —
+  its only caller was the Flow page (backlog's own security review), and
+  the pinned Shell ships no visualizer shortcode. Commit: 52b1965.
 
 ### B17 (LOW) — LICENSE ships the un-filled Apache boilerplate copyright
 - [ ] Fill in the copyright line.
 - Evidence: `LICENSE:189` `Copyright [yyyy] [name of copyright owner]`.
 - Fix: replace the bracketed placeholder with the project copyright.
 
-### B18 (LOW) — README "Where things live" omits four shipped root files
+### B18 (LOW) — README "Where things live" omits `archetypes/default.md`
 - [ ] Extend the README list (and AGENTS.md wording).
 - Evidence: `README.md:64-69` lists `hugo.yaml`, `content/hello-world/`,
-  `_archive/`, and the Shell module — `flow.html`,
-  `layouts/_shortcodes/visualizer.html`, `static/visualizers/fm-flow.html`,
-  and `archetypes/default.md` are undocumented; the `layouts/`/`static/`
-  files also sit oddly under AGENTS.md's "Layouts, assets, static, and
-  scripts live in the Shell repo".
-- Fix: document the local shortcode/visualizer/archetype files and note
-  the local-layout exception.
+  `_archive/`, and the Shell module — `archetypes/default.md` is
+  undocumented, and it sits oddly under AGENTS.md's "Layouts, assets,
+  static, and scripts live in the Shell repo".
+- Fix: document the local `archetypes/default.md` file and note the
+  local exception. (The other three previously listed — `flow.html`,
+  `layouts/_shortcodes/visualizer.html`, `static/visualizers/fm-flow.html` —
+  were deleted in 35bdc79 and 52b1965.)
 
 ### B19 (LOW) — zh/fr language blocks declared but disabled with zero translated content
 - [ ] Confirm the disabled-language declarations are still needed.
@@ -240,26 +240,12 @@ and append the PR/commit. New findings take the next free B-number.
   malformed value only fails the probe (hardening, not a vuln).
 
 ### B24 (LOW) — root flow.html is an unreferenced dead copy of static/visualizers/fm-flow.html
-- [ ] Delete the root copy (or document why it exists).
-- Evidence: `cmp flow.html static/visualizers/fm-flow.html` → byte-identical
-  (256 lines each); repo-wide grep finds the only consumer is
-  `content/hello-world/what-is-a-field-manual/flow/index.md:8`
-  `{{< visualizer file="visualizers/fm-flow.html" ... >}}` (resolves to the
-  static/ copy); nothing references root `flow.html`, and it is absent
-  from README's "Where things live" and AGENTS.md's file list. Risk:
-  one-sided future edits ship a stale diagram.
+- [x] Done in 35bdc79.
+- Evidence: `cmp flow.html static/visualizers/fm-flow.html` → byte-identical;
+  the only consumer was the Flow page's visualizer shortcode. Both copies
+  and the shortcode were deleted in 35bdc79 / 52b1965.
 
 ## Open questions — verify in CAI-Field-Manual-Shell
-- Does the Shell define its own `layouts/_shortcodes/visualizer.html` that
-  this repo's copy shadows via the union FS? (This copy's header comment,
-  `layouts/_shortcodes/visualizer.html:2-6`, says it exists to avoid
-  shadowing the Shell's `assets/scss/_styles_project.scss`; if Shell ships
-  a newer shortcode, the local copy silently wins.)
-- Do Shell's `shell/scripts/publication-gate.sh` / `check-contracts.sh`
-  reference root `flow.html` — i.e. is the dead root copy load-bearing for
-  a cross-repo contract (B24)?
-- Does the Shell's `static/` also ship `visualizers/fm-flow.html`, and
-  which copy does `relURL` resolve in a Library aggregate build?
 - Do the Shell's config/contracts require the zh/fr `languages:` blocks
   that `hugo.yaml:7` disables (B19)?
 - Is `go.sum` tidy — are the five stale Shell pseudo-versions
@@ -268,6 +254,19 @@ and append the PR/commit. New findings take the next free B-number.
 - Is `shell/scripts/publication-gate.sh` stable across Shell commits,
   given CI runs it from `ref: main` rather than the pinned 4adf78646ad1
   (B9)?
+- RSS feeds carry `<generator>Hugo</generator>` from the pinned oink
+  theme. Verified against `github.com/pgsty/oink@v1.4.0` in the module
+  cache: the tag is plain static markup in two files only —
+  `layouts/_partials/content/rss.html:29` (the shared RSS template;
+  wrapped one-line by `layouts/_default/rss.xml:1` and
+  `layouts/landing.rss.xml:4`, so overriding the partial covers the
+  default and landing feeds) and `layouts/blog/rss.xml:31` (a standalone
+  template that inlines its own copy and does not use the partial).
+  Overriding just these two files in Shell is a contained override, not
+  a deep fork — no `{{ define }}` blocks involved.
+  No action in this repo: `disableHugoGeneratorInject: true` in
+  `hugo.yaml` covers the HTML head only. Fix in the Shell/oink layer (or
+  upstream); do not shadow the theme partials here.
 
 ## Reviewed clean (no action)
 - Every customize token used (`user`, `cluster`) is declared in
@@ -278,7 +277,8 @@ and append the PR/commit. New findings take the next free B-number.
 - No body `h1` on any page; heading nesting never skips levels.
 - No TODO/FIXME/placeholder markers in content (only the two intentional
   `draft: true` teaching mentions); none in hugo.yaml, go.mod, go.sum,
-  .gitignore, workflow, LICENSE, archetypes, serve.sh, or the flow HTML.
+  .gitignore, workflow, LICENSE, archetypes, or serve.sh. (Listed
+  `flow HTML` until it was deleted in 35bdc79.)
 - `data/home.yaml` card links resolve; stub cards intentionally use
   `url: ""`; CTA is the correct GitHub issues URL.
 - Customize defaults stated in page copy (guest, cluster suffix, Show all,
@@ -302,13 +302,12 @@ and append the PR/commit. New findings take the next free B-number.
   teardown with pidfile cleanup (`serve.sh:230,238-244`); exec bit is
   0755.
 - Hardcoded hosts/names (`opentlc.com`, `ocp.`, `guest`, `admin`): zero
-  matches in serve.sh, flow.html, fm-flow.html, layouts/, archetypes/ —
-  AGENTS.md's no-hardcode rule holds for these files.
-- `layouts/_shortcodes/visualizer.html` sinks: only author-supplied params
-  through `relURL` (URL-escaped) plus a numeric `.Ordinal` id — no
-  innerHTML/eval/document.write/postMessage; `archetypes/default.md` is a
-  title pipeline over the author's own name; sole shortcode consumer is
-  `content/hello-world/what-is-a-field-manual/flow/index.md:8`.
+  matches in serve.sh, layouts/, archetypes/ —
+  AGENTS.md's no-hardcode rule holds for the files that remain.
+  (Listed `flow.html`/`fm-flow.html` until they were deleted in
+  35bdc79 / 52b1965.)
+- ~~`layouts/_shortcodes/visualizer.html` sinks~~ — deleted in 52b1965;
+  the audit observation is historical only.
 - Secrets sweep: only hit is `hugo.yaml:48` GA measurement ID
   `G-7ZXCS2MF1D` (public by design); no token-shaped strings anywhere.
   Client-side pattern sweep (postMessage, localStorage, sessionStorage,
