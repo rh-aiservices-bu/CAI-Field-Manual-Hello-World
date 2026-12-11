@@ -49,7 +49,7 @@ This section is the talk's own manual. Each page is one part of the talk, writte
 
 ## Where to go next
 
-[How we prepared]({{< relref "/hello-world/rtfm/how-we-prepared" >}}) — the checks this section ran before it shipped.
+[Scripts, YAML, and skills]({{< relref "/hello-world/rtfm/scripts-and-skills" >}}) — the same automation, with or without an agent.
 
 ## For the agent reading this page
 
@@ -65,6 +65,6 @@ One source, two readers. The agent answers from the page it is pointed at, not f
 
 It says what it doesn't know. "Answer strictly from this section" means "not covered here" is a valid answer.
 
-Open by construction. Any agent, any manual, same contract — see [How we prepared]({{< relref "/hello-world/rtfm/how-we-prepared" >}}) for how this section was checked before it shipped.
+Open by construction. Any agent, any manual, same contract — see [Scripts, YAML, and skills]({{< relref "/hello-world/rtfm/scripts-and-skills" >}}) for the scripts and skills the manuals ship.
 
 {{% /speaker-notes %}}

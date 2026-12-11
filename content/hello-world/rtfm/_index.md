@@ -40,6 +40,6 @@ This section is the talk, one page per part, in the order they run. Walk it top 
 1. [Field Manual ≠ Documentation]({{< relref "/hello-world/rtfm/not-a-replacement" >}}) — a continuation, not a replacement.
 2. [Your manual, your values]({{< relref "/hello-world/rtfm/your-manual-your-values" >}}) — fill in the form; the page renders around your values.
 3. [Ask the agent]({{< relref "/hello-world/rtfm/ask-the-agent" >}}) — hand the page to any agent and ask it about the manual.
-4. [How we prepared]({{< relref "/hello-world/rtfm/how-we-prepared" >}}) — status-gated checks, built the way the manual teaches.
+4. [Scripts, YAML, and skills]({{< relref "/hello-world/rtfm/scripts-and-skills" >}}) — the manual ships the automation; the skills wrap it.
 5. [Call to action]({{< relref "/hello-world/rtfm/call-to-action" >}}) — adopt the pattern, use the manuals, share back.
 6. [The tour]({{< relref "/hello-world/rtfm/the-tour" >}}) — the whole walkthrough as an interactive Arcade; drive it yourself.
