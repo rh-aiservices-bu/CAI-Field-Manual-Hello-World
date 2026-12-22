@@ -1,0 +1,167 @@
+name: Shell canary (bump-or-don't-bump)
+
+on:
+  repository_dispatch:
+    types: [shell-main-push]
+  # TESTING ONLY — lets this be triggered manually with an arbitrary Shell
+  # SHA while merge access to Shell main is unavailable. Remove this trigger
+  # (and the shell-sha input) once the real repository_dispatch trigger from
+  # Shell's push-to-main workflow has been exercised end to end.
+  workflow_dispatch:
+    inputs:
+      shell-sha:
+        description: "Shell commit SHA to validate (testing only)"
+        required: true
+        type: string
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+env:
+  GO_VERSION: 1.27.3
+  HUGO_VERSION: "0.168.0"
+  GOWORK: off
+  HUGO_MODULE_WORKSPACE: off
+  HUGO_CACHEDIR: ${{ github.workspace }}/.hugo_cache
+
+jobs:
+  canary:
+    name: Build + gate at candidate Shell SHA
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    outputs:
+      gate-passed: ${{ steps.set-outcome.outputs.passed }}
+    steps:
+      - name: Resolve candidate Shell SHA
+        id: sha
+        run: |
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            echo "full=${{ github.event.client_payload.sha }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "full=${{ inputs.shell-sha }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out Hello-World
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.CROSS_REPO_TOKEN }}
+
+      - name: Check out shell module at candidate SHA
+        uses: actions/checkout@v7
+        with:
+          repository: rh-aiservices-bu/CAI-Field-Manual-Shell
+          ref: ${{ steps.sha.outputs.full }}
+          path: shell
+          token: ${{ secrets.CROSS_REPO_TOKEN }}
+
+      - name: Bump Shell pin to candidate SHA
+        run: |
+          short="${SHA:0:12}"
+          sed -i -E \
+            -e "s#(Pinned to Shell commit )[0-9a-f]+( on main)#\1${short}\2#" \
+            -e "s#^(\s*version: )[0-9a-f]+#\1${short}#" \
+            hugo.yaml
+        env:
+          SHA: ${{ steps.sha.outputs.full }}
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          check-latest: true
+          cache-dependency-path: go.sum
+
+      - name: Bump go.mod/go.sum to candidate SHA
+        run: go get "github.com/rh-aiservices-bu/CAI-Field-Manual-Shell@${SHA}"
+        env:
+          SHA: ${{ steps.sha.outputs.full }}
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Install Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Install Dart Sass
+        run: npm install -g sass-embedded@1.109.0
+
+      - name: Record build tool versions
+        run: |
+          go version
+          hugo version
+          sass --version
+
+      - name: Download modules
+        run: go mod download
+
+      - name: Publication gate (build Pages artifact)
+        id: gate
+        continue-on-error: true
+        run: shell/scripts/publication-gate.sh --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Record gate outcome
+        id: set-outcome
+        run: echo "passed=${{ steps.gate.outcome == 'success' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Pages artifact
+        if: steps.gate.outcome == 'success'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+      # Only commit the pin bump once the candidate SHA has actually been
+      # proven to build — never advance the pin, never roll anything back.
+      - name: Commit pin bump
+        if: steps.gate.outcome == 'success'
+        run: |
+          git config user.name "fm-rollout-bot"
+          git config user.email "fm-rollout-bot@users.noreply.github.com"
+          git add hugo.yaml go.mod go.sum
+          git commit -m "Bump Shell pin to ${SHA:0:12}" || echo "nothing to commit"
+          git push origin HEAD:main
+        env:
+          SHA: ${{ steps.sha.outputs.full }}
+
+      - name: Post commit status to Shell
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          SHA: ${{ steps.sha.outputs.full }}
+          STATE: ${{ steps.gate.outcome == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/rh-aiservices-bu/CAI-Field-Manual-Shell/statuses/${SHA}" \
+            -f state="${STATE}" \
+            -f context="canary-hello-world" \
+            -f description="Hello-World build+gate at this Shell SHA" \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Fail job if gate failed
+        if: steps.gate.outcome != 'success'
+        run: exit 1
+
+  deploy:
+    name: Deploy
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: canary
+    if: needs.canary.outputs.gate-passed == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5
