@@ -48,6 +48,7 @@ jobs:
       - name: Check out Hello-World
         uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
           token: ${{ secrets.CROSS_REPO_TOKEN }}
 
