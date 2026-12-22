@@ -48,6 +48,7 @@ jobs:
       - name: Check out Hello-World
         uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
           token: ${{ secrets.CROSS_REPO_TOKEN }}
 
@@ -59,6 +60,13 @@ jobs:
           path: shell
           token: ${{ secrets.CROSS_REPO_TOKEN }}
 
+      # steps.sha.outputs.full may be an abbreviated SHA (e.g. from the
+      # testing-only workflow_dispatch input) — resolve it to the full
+      # 40-character SHA the GitHub statuses API requires.
+      - name: Resolve full Shell SHA
+        id: full-sha
+        run: echo "full=$(git -C shell rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: Bump Shell pin to candidate SHA
         run: |
           short="${SHA:0:12}"
@@ -67,7 +75,7 @@ jobs:
             -e "s#^(\s*version: )[0-9a-f]+#\1${short}#" \
             hugo.yaml
         env:
-          SHA: ${{ steps.sha.outputs.full }}
+          SHA: ${{ steps.full-sha.outputs.full }}
 
       - name: Set up Go
         uses: actions/setup-go@v7
@@ -79,7 +87,7 @@ jobs:
       - name: Bump go.mod/go.sum to candidate SHA
         run: go get "github.com/rh-aiservices-bu/CAI-Field-Manual-Shell@${SHA}"
         env:
-          SHA: ${{ steps.sha.outputs.full }}
+          SHA: ${{ steps.full-sha.outputs.full }}
 
       - name: Configure GitHub Pages
         id: pages
@@ -131,13 +139,13 @@ jobs:
           git commit -m "Bump Shell pin to ${SHA:0:12}" || echo "nothing to commit"
           git push origin HEAD:main
         env:
-          SHA: ${{ steps.sha.outputs.full }}
+          SHA: ${{ steps.full-sha.outputs.full }}
 
       - name: Post commit status to Shell
         if: always()
         env:
           GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
-          SHA: ${{ steps.sha.outputs.full }}
+          SHA: ${{ steps.full-sha.outputs.full }}
           STATE: ${{ steps.gate.outcome == 'success' && 'success' || 'failure' }}
         run: |
           gh api "repos/rh-aiservices-bu/CAI-Field-Manual-Shell/statuses/${SHA}" \
