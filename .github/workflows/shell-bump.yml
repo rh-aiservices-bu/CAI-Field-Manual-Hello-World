@@ -1,4 +1,12 @@
-name: Shell canary (bump-or-don't-bump)
+# Validates a candidate Shell commit by building + gating Hello-World
+# against it. On success: bumps this repo's Shell pin (hugo.yaml/go.mod/
+# go.sum), deploys, and posts a "shell-bump-hello-world" status back onto the
+# Shell commit. On failure: the pin is left untouched (never advance, never
+# roll back) and a failure status is posted instead.
+name: Shell bump
+
+run-name: >-
+  Shell bump ${{ github.event.client_payload.sha || inputs.shell-sha }}
 
 on:
   repository_dispatch:
@@ -26,7 +34,7 @@ env:
   HUGO_CACHEDIR: ${{ github.workspace }}/.hugo_cache
 
 jobs:
-  canary:
+  bump:
     name: Build + gate at candidate Shell SHA
     runs-on: ubuntu-latest
     permissions:
@@ -66,6 +74,12 @@ jobs:
       - name: Resolve full Shell SHA
         id: full-sha
         run: echo "full=$(git -C shell rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Link candidate Shell commit in job summary
+        env:
+          SHA: ${{ steps.full-sha.outputs.full }}
+        run: |
+          echo "Candidate Shell commit: https://github.com/rh-aiservices-bu/CAI-Field-Manual-Shell/commit/${SHA}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Bump Shell pin to candidate SHA
         run: |
@@ -136,7 +150,9 @@ jobs:
           git config user.name "fm-rollout-bot"
           git config user.email "fm-rollout-bot@users.noreply.github.com"
           git add hugo.yaml go.mod go.sum
-          git commit -m "Bump Shell pin to ${SHA:0:12}" || echo "nothing to commit"
+          git commit -m "Bump Shell pin to ${SHA:0:12} [skip ci]" \
+            -m "Shell commit: https://github.com/rh-aiservices-bu/CAI-Field-Manual-Shell/commit/${SHA}" \
+            || echo "nothing to commit"
           git push origin HEAD:main
         env:
           SHA: ${{ steps.full-sha.outputs.full }}
@@ -150,7 +166,7 @@ jobs:
         run: |
           gh api "repos/rh-aiservices-bu/CAI-Field-Manual-Shell/statuses/${SHA}" \
             -f state="${STATE}" \
-            -f context="canary-hello-world" \
+            -f context="shell-bump-hello-world" \
             -f description="Hello-World build+gate at this Shell SHA" \
             -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
@@ -164,8 +180,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: canary
-    if: needs.canary.outputs.gate-passed == 'true'
+    needs: bump
+    if: needs.bump.outputs.gate-passed == 'true'
     permissions:
       pages: write
       id-token: write
